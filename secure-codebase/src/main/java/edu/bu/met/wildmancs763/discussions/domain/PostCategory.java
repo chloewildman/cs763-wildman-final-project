@@ -4,8 +4,8 @@ Architectural Header
 Language stack: Java/Spring Boot
 AI contribution: 100%
 Human verification trails:
-- Unit tests (DiscussionApiFunctionalTests.java) - I did not have time to write my own unit tests.
-- Manual API testing using Postman, see conceptual journal
+- Tests in DiscussionApiFunctionalTests.java and RequestRateLimiterTests.java
+- Manual API testing using Postman, see security_remediation_journal.md
 */
 
 package edu.bu.met.wildmancs763.discussions.domain;
