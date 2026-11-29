@@ -57,6 +57,16 @@
 | *\[2026-11-29\]* | *`GET /discussions/posts/{postId}` (CWE-862)* | *Access post as faculty with no membership access now that status is hidden_by_moderator* | *Succeeded (`200 OK`)* |
 | *\[2026-11-29\]* | *Monitored docker logs (STRIDE - Repudiation)* | *Monitored docker logs while sending above requests to confirm information was logged as requested* | *Succeeded* |
 
+<b>AFTER CONTINUED HARDENING</b>
 
+| Date | Target Endpoint / CWE | Negative Test / Re-Scan Method | Verified Outcome |
+| :---- | :---- | :---- | :---- |
+| *\[2026-11-29\]* | *`POST /discussions/posts` (CWE-79)* | *Created a post with both harmless and harmful HTML markup* |  *Succeeded (`201 Created`) script tags and harmful image tag are sanitized and only generic formatting tags remain.* |
+| *\[2026-11-29\]* | *`POST /discussions/posts` (CWE-862)* | *Create post under project 99* |  *Succeeded (`201 Created`)* |
+| *\[2026-11-29\]* | *`POST /discussions/posts/{postId}/moderation` (CWE-862)* | *Admin hides post for project 99* |  *Succeeded (`200 OK`)* |
+| *\[2026-11-29\]* | *`GET /discussions/posts/{postId}` (CWE-862)* | *Access post as faculty with no membership access now that status is hidden_by_moderator* |  *Blocked (`404 Not Found`)* |
+| *\[2026-11-29\]* | *`GET /admin/audit-logs` (STRIDE - Repudiation)* | *Access audit logs as admin* |  *Succeeded (`200 OK`)* |
+| *\[2026-11-29\]* | *`GET /admin/audit-logs` (STRIDE - Repudiation)* | *Access audit logs as authenticated non-admin* |  *Blocked (`403 Forbidden`)* |
+| *\[2026-11-29\]* | *`GET /admin/audit-logs` (STRIDE - Repudiation)* | *Access audit logs as anonymous* |  *Blocked (`401 Unauthorized`)* |
 
 &nbsp;

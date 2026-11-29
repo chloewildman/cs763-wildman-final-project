@@ -147,8 +147,8 @@ public class DiscussionService {
         }
         return postRepository.findAll().stream()
                 .filter(post -> canReadPost(post, caller))
-                .filter(post -> post.getScopeType() == scopeType
-                        && post.getScopeId().equalsIgnoreCase(normalizedScopeId))
+                .filter(post -> membershipRegistry.isWithin(
+                        scopeType, normalizedScopeId, post.getScopeType(), post.getScopeId()))
                 .filter(matchesKeyword(keyword))
                 .filter(post -> category == null || post.getCategory() == category)
                 .filter(post -> withinRange(post.getCreatedAt(), from, to))
@@ -169,7 +169,7 @@ public class DiscussionService {
             }
         }
 
-        String message = sanitizer.clean(request.message());
+        String message = sanitizer.cleanRichText(request.message());
         if (!StringUtils.hasText(message)) {
             throw new InvalidRequestException("Message must contain visible text.");
         }
@@ -225,7 +225,7 @@ public class DiscussionService {
             throw new ResourceNotFoundException("Comment not found.");
         }
         ensureCanManage(comment.getOwnerSub(), caller);
-        String message = sanitizer.clean(request.message());
+        String message = sanitizer.cleanRichText(request.message());
         if (!StringUtils.hasText(message)) {
             throw new InvalidRequestException("Message must contain visible text.");
         }
@@ -302,7 +302,7 @@ public class DiscussionService {
         }
 
         String title = sanitizer.clean(request.title());
-        String body = sanitizer.clean(request.body());
+        String body = sanitizer.cleanRichText(request.body());
         if (!StringUtils.hasText(title) || !StringUtils.hasText(body)) {
             throw new InvalidRequestException("Title and body must contain visible text.");
         }
@@ -392,15 +392,23 @@ public class DiscussionService {
 
     private boolean canReadPost(DiscussionPost post, Authentication caller) {
         String subject = CallerIdentity.subject(caller);
+        if (CallerIdentity.isAdministrator(caller)) {
+            return true;
+        }
         if (post.getModerationStatus() == ModerationStatus.HIDDEN_BY_MODERATOR) {
-            return post.getOwnerSub().equals(subject) || CallerIdentity.isModerator(caller);
+            return post.getOwnerSub().equals(subject)
+                    || (CallerIdentity.hasRole(caller, "FACULTY_INSTRUCTOR")
+                            && canAccessScope(post.getScopeType(), post.getScopeId(), caller));
         }
         return canAccessScope(post.getScopeType(), post.getScopeId(), caller);
     }
 
     private boolean canReadComment(DiscussionComment comment, Authentication caller) {
         String subject = CallerIdentity.subject(caller);
-        if (CallerIdentity.isModerator(caller)) {
+        if (CallerIdentity.isAdministrator(caller)
+                || (CallerIdentity.hasRole(caller, "FACULTY_INSTRUCTOR")
+                        && canAccessScope(
+                                comment.getPost().getScopeType(), comment.getPost().getScopeId(), caller))) {
             return true;
         }
         if (comment.getPost().getModerationStatus() == ModerationStatus.HIDDEN_BY_MODERATOR) {
@@ -473,7 +481,7 @@ public class DiscussionService {
 
     private boolean matchesScope(DiscussionPost post, ScopeType type, String scopeId) {
         return !StringUtils.hasText(scopeId)
-                || (post.getScopeType() == type && post.getScopeId().equalsIgnoreCase(scopeId.trim()));
+                || membershipRegistry.isWithin(type, scopeId, post.getScopeType(), post.getScopeId());
     }
 
     private boolean matchesAuthor(String actual, String requested) {

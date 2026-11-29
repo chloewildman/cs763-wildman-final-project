@@ -35,6 +35,12 @@ public class AuditLoggingFilter extends OncePerRequestFilter {
     private static final Pattern RESOURCE_ID =
             Pattern.compile("/(?:posts|comments|users)/([A-Za-z0-9-]{1,100})(?:/|$)");
 
+    private final AuditLogStore auditLogStore;
+
+    public AuditLoggingFilter(AuditLogStore auditLogStore) {
+        this.auditLogStore = auditLogStore;
+    }
+
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
@@ -51,12 +57,18 @@ public class AuditLoggingFilter extends OncePerRequestFilter {
             String outcome = response.getStatus() >= 400
                     ? (response.getStatus() == 401 || response.getStatus() == 403 ? "DENIED" : "FAILURE")
                     : "SUCCESS";
-            LOGGER.info("audit username={} action={} resourceId={} outcome={} timestamp={}",
+            AuditLogEntry entry = auditLogStore.append(
                     subject,
                     request.getMethod() + " " + request.getRequestURI(),
                     resourceId(request, response),
                     outcome,
                     Instant.now());
+            LOGGER.info("audit username={} action={} resourceId={} outcome={} timestamp={}",
+                    entry.username(),
+                    entry.action(),
+                    entry.resourceId(),
+                    entry.outcome(),
+                    entry.timestamp());
         }
     }
 

@@ -107,13 +107,22 @@ class DiscussionApiFunctionalTests {
         userAccountService.provision(new UserProvisionRequest("bob", UserRole.STUDENT));
         userAccountService.provision(new UserProvisionRequest("mallory", UserRole.STUDENT));
         userAccountService.provision(new UserProvisionRequest("rate-limit-user", UserRole.STUDENT));
+        userAccountService.provision(new UserProvisionRequest("richtext", UserRole.STUDENT));
+        userAccountService.provision(new UserProvisionRequest("moderationowner", UserRole.STUDENT));
+        userAccountService.provision(new UserProvisionRequest("hierarchyowner", UserRole.STUDENT));
         userAccountService.provision(
                 new UserProvisionRequest("professor1", UserRole.FACULTY_INSTRUCTOR));
+        userAccountService.provision(
+                new UserProvisionRequest("labfaculty", UserRole.FACULTY_INSTRUCTOR));
         userAccountService.setPassword("alice", "Setup-Password-123!");
         userAccountService.setPassword("bob", "Setup-Password-123!");
         userAccountService.setPassword("mallory", "Setup-Password-123!");
         userAccountService.setPassword("rate-limit-user", "Setup-Password-123!");
+        userAccountService.setPassword("richtext", "Setup-Password-123!");
+        userAccountService.setPassword("moderationowner", "Setup-Password-123!");
+        userAccountService.setPassword("hierarchyowner", "Setup-Password-123!");
         userAccountService.setPassword("professor1", "Setup-Password-123!");
+        userAccountService.setPassword("labfaculty", "Setup-Password-123!");
     }
 
     @Test
@@ -145,7 +154,7 @@ class DiscussionApiFunctionalTests {
     }
 
     @Test
-    void validatesWritesAndNeutralizesMarkup() throws Exception {
+    void retainsBasicRichTextAndRemovesHarmfulMarkup() throws Exception {
         mockMvc.perform(auth(post("/api/v1/discussions/posts"), "alice", "student")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -169,12 +178,12 @@ class DiscussionApiFunctionalTests {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(postJson(
                                 "<img src=x onerror=alert(1)>Safe title",
-                                "<script>alert(1)</script><b>Visible text</b>",
+                                "<p>Visible <strong>text</strong></p><script>alert(1)</script>",
                                 "PROJECT_UPDATE_BLOG",
                                 "project-42")))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.title").value("Safe title"))
-                .andExpect(jsonPath("$.body").value("Visible text"))
+                .andExpect(jsonPath("$.body", containsString("<strong>text</strong>")))
                 .andReturn()
                 .getResponse()
                 .getContentAsString();
@@ -188,6 +197,24 @@ class DiscussionApiFunctionalTests {
                                  "category":"PROJECT_UPDATE_BLOG","projectId":"project-42"}
                                 """))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void retainsSafeRichTextInCommentsAndStripsUnsafeMarkup() throws Exception {
+        UUID postId = createPostAndGetId("richtext");
+        String response = mockMvc.perform(auth(
+                        post("/api/v1/discussions/posts/{postId}/comments", postId),
+                        "richtext", "student")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"message\":\"<p>Reply <em>formatted</em></p>"
+                                + "<img src=x onerror=alert(1)>\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.message", containsString("<em>formatted</em>")))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        assertFalse(response.contains("<img"));
+        assertFalse(response.contains("onerror"));
     }
 
     @Test
@@ -375,6 +402,60 @@ class DiscussionApiFunctionalTests {
                                 """))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.authorHandle").value("professor1"));
+    }
+
+    @Test
+    void scopesFacultyAccessToModerationContentAndAllowsAdminsEverywhere() throws Exception {
+        UUID postId = createPostAndGetId("moderationowner", "project-99");
+        UUID commentId = createCommentAndGetId(
+                "moderationowner", postId, "{\"message\":\"Restricted reply\"}");
+
+        mockMvc.perform(auth(patch("/api/v1/discussions/posts/{postId}/moderation", postId),
+                        "admin", "admin")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"hidden_by_moderator\",\"note\":\"Review\"}"))
+                .andExpect(status().isOk());
+        mockMvc.perform(auth(patch(
+                        "/api/v1/discussions/posts/{postId}/comments/{commentId}/moderation",
+                        postId, commentId), "admin", "admin")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"hidden_by_moderator\",\"note\":\"Review\"}"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(auth(get("/api/v1/discussions/posts/{postId}", postId),
+                        "professor1", "faculty_instructor"))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(auth(get(
+                        "/api/v1/discussions/posts/{postId}/comments/{commentId}", postId, commentId),
+                        "professor1", "faculty_instructor"))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(auth(get("/api/v1/discussions/posts/{postId}", postId),
+                        "admin", "admin"))
+                .andExpect(status().isOk());
+        mockMvc.perform(auth(get(
+                        "/api/v1/discussions/posts/{postId}/comments/{commentId}", postId, commentId),
+                        "admin", "admin"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void inheritsScopeAccessAlongProjectCourseLabHierarchy() throws Exception {
+        UUID postId = createPostAndGetId("hierarchyowner", "project-42");
+
+        mockMvc.perform(auth(get("/api/v1/discussions/posts/{postId}", postId),
+                        "labfaculty", "faculty_instructor"))
+                .andExpect(status().isOk());
+        mockMvc.perform(auth(get("/api/v1/discussions/scopes/courses/course-9/timeline"),
+                        "labfaculty", "faculty_instructor"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1));
+        mockMvc.perform(auth(get("/api/v1/discussions/scopes/labs/lab-1/timeline"),
+                        "labfaculty", "faculty_instructor"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1));
+        mockMvc.perform(auth(get("/api/v1/discussions/scopes/courses/course-10/timeline"),
+                        "professor1", "faculty_instructor"))
+                .andExpect(status().isNotFound());
     }
 
     @Test
@@ -589,6 +670,17 @@ class DiscussionApiFunctionalTests {
         assertTrue(output.getAll().contains("resourceId="));
         assertTrue(output.getAll().contains("outcome=SUCCESS"));
         assertTrue(output.getAll().contains("timestamp="));
+
+        mockMvc.perform(auth(get("/api/v1/admin/audit-logs"), "alice", "student"))
+                .andExpect(status().isForbidden());
+        String auditResponse = mockMvc.perform(auth(
+                        get("/api/v1/admin/audit-logs"), "admin", "admin"))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        assertTrue(auditResponse.contains("\"username\":\"alice\""));
+        assertTrue(auditResponse.contains("\"action\":\"POST /api/v1/discussions/posts\""));
     }
 
     private UUID createPostAndGetId(String subject) throws Exception {
