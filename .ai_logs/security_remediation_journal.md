@@ -56,8 +56,10 @@
 | *\[2026-11-29\]* | *`PATCH /discussions/posts/{postId}/moderation` (CWE-862)* | *Moderate post as admin (CWE-862)* | *Succeeded (`200 OK`)* |
 | *\[2026-11-29\]* | *`GET /discussions/posts/{postId}` (CWE-862)* | *Access post as faculty with no membership access now that status is hidden_by_moderator* | *Succeeded (`200 OK`)* |
 | *\[2026-11-29\]* | *Monitored docker logs (STRIDE - Repudiation)* | *Monitored docker logs while sending above requests to confirm information was logged as requested* | *Succeeded* |
+| *\[2026-11-29\]* | *JWT Security Test `POST /admin/users`* | *Attempted to use forged alg:none header (https://jwtforge.com/attack#alg-none) which I believe was not possible due to algorithm allowlist in SecurityConfiguration.java* | *Blocked `401 Unauthorized`* |
 
-<b>AFTER CONTINUED HARDENING</b>
+
+<b>POST-MEASURED HARDENING</b>
 
 | Date | Target Endpoint / CWE | Negative Test / Re-Scan Method | Verified Outcome |
 | :---- | :---- | :---- | :---- |

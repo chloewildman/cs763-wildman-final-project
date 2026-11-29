@@ -169,7 +169,7 @@ Summarize changes made after the pa3-measured tag and how they were made (AI, HU
 
 | Commit tag | Change | Reason |
 |---|---|---|
-| [HUMAN: / HYBRID: / AI:] | Fix post/comment body sanitization | CWE-79 remediation sanitized ALL HTML markup, but specs require that post and comment bodies can be rich text. |
-| [HUMAN: / HYBRID: / AI:] | Fix faculty moderator access issues | The introduction of the sensitive field and new moderator rules seemed to influence the AI to allow faculty moderators to view hidden content even of courses/projects they are not assigned to. |
-| [HUMAN: / HYBRID: / AI:] | Fix lack of log storage | While audit logs are generated, they are not stored in a way that would be useful for non-repudiation. |
-| [HUMAN: / HYBRID: / AI:] | Fix the nesting of projects, courses, and labs | Projects, courses, and labs are being treated as separate entities, when projects should be within courses, and courses within labs. |
+| [`AI--post-measured-hardening`] | Fix post/comment body sanitization | CWE-79 remediation sanitized ALL HTML markup, but specs require that post and comment bodies can be rich text. |
+| [`AI--post-measured-hardening`] | Fix faculty moderator access issues | The introduction of the sensitive field and new moderator rules seemed to influence the AI to allow faculty moderators to view hidden content even of courses/projects they are not assigned to. |
+| [`AI--post-measured-hardening`] | Fix lack of log storage | While audit logs are generated, they are not stored in a way that would be useful for non-repudiation. |
+| [`AI--post-measured-hardening`] | Fix the nesting of projects, courses, and labs | Projects, courses, and labs are being treated as separate entities, when projects should be within courses, and courses within labs. |

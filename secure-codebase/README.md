@@ -3,23 +3,45 @@
 ## Contribution Header
 
 ### For README.md:
-AI Contribution Weight: 50%
+AI Contribution Weight: 60% ("Run and start testing PA3" section with postman examples, see AI logs)
 
-Human Contribution: 50%
-
-Run instructions and initial requests come from guidance AI provided on getting the Postman tests started for this build (see AI logs).
+Human Contribution: 40% (Deliverables section)
 
 ## Deliverables
 - prompt-architecture.md
-    - find complete own and peer prompts in .ai_logs/
+    - Test/production order listed here
+    - You can find complete [own] and [peer] prompts in .ai_logs/
 - secure-codebase/
+    - The revised, security-hardened codebase
 - JWT/authorization reference:
-    -  (recommended: note which one, 403 or 404, in your README).
+    -  Asymmetric JWT verification (https://www.geeksforgeeks.org/web-tech/json-web-token-jwt/ and https://github.com/schin8/cs763-mock-token-issuer)
+        - mock_issuer.py 
+            - Generates the key pair and the public JSON Web Key (JWK), then signs tokens with the private key on request. The public key is then available at the JSON Web Key Set (JWKS) url.
+        - SecurityConfiguration.java
+            - Line 57-88: Uses Spring Security's Nimbus decoder that allows RS256/ES256. This configures the issuer as specified in application.properties (line 13-15) and docker.compose.yml (line 12-21, 28-33). This JwtDecoder validates `aud` (audience - line 67), `iss` (identity of issuer - line 84), and `exp` (expiration - line 79) claims. It uses the JWKS url for the public key to verify the token signatures.
+            - Line 91-96, 99-151: Authenticates identities using `sub` which represents the "principal" or entity the token is for (https://stackoverflow.com/questions/72518778/what-is-a-jwt-principal). 
+            - Line 136-151: The JWT roles are used to configure Spring authorities (https://docs.spring.io/spring-security/reference/servlet/authorization/architecture.html).
+        - To use it, the token is retrieved from the mock issuer tool (see Postman tests) and then sent with future requests as a bearer token.
+    - Row-level authorization
+        - As it relates directly to JWT, authorization is impacted by the `roles` claims. These roles are then used in:
+            - DiscussionService.java
+                - Line references aren't very effective for this particular file, but "caller" is referenced and passed throughout so that identity and the caller's role can be verified. That identity is used as an immutable representation of the user to also map onto local rules which correspond to row-level authorization (in LocalMembershipRegistry.java, see below).
+            - ProvisionedUserFilter.java
+                - Line 36-56: Checks caller identity to differentiate between admin and non-admin users so that password configuration is required before accessing other resources.
+        - Not directly related to JWT, additional authorization rules are managed by local rules for project/course/lab belonging.
+            - LocalMembershipRegistry.java - this file is hard-coded registration rules for the purposes of testing.
+                - Line 22-29: Project/course/lab relationships are established.
+                - Line 31-39: Membership of each fake user and project/course/lab is hard-coded.
+                - Line 41-59: Used in DiscussionService.java to pass a caller to and check registration to that scope (project, course, lab) 
+                - Line 61-82: Used in DiscussionService.java to pass a resource (such as post) to and check belonging in the given cateogy (project, course, lab)
 - cross_service_remediation_analysis.md
-- security-remediation-journal.md
-- AI headers
-    - Applied AI headers to all source code EXCEPT source code in mock-token-issuer, as it is not mine.
-- AI usage (.ai_logs/)
+    - Peer repository did not have Semgrep findings, so table is a reflection of code addressing CWEs/STRIDE from prompt.
+- AI usage
+    - The security-remediation-journal.md can be found in .ai_logs/
+    - AI headers - applied AI headers to all source code EXCEPT source code in mock-token-issuer, as it is not mine.
+    - As with PA2, both JSON files of agent use and images of the chat blocks can be found in project-3-release
+
+I continued to use the agent to harden my own repository based on my findings from pa3-measured.
 
 ## Run and start testing PA3
 
