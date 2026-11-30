@@ -13,6 +13,8 @@ Human Contribution: 40% (Deliverables section)
     - You can find complete [own] and [peer] prompts in .ai_logs/
 - secure-codebase/
     - The revised, security-hardened codebase
+- Application-layer encryption of the designated sensitive field 
+    - While not tested in manual Postman tests, a test is designed by the agent in DiscussionApiFunctionalTests.java
 - JWT/authorization reference:
     -  Asymmetric JWT verification (https://www.geeksforgeeks.org/web-tech/json-web-token-jwt/ and https://github.com/schin8/cs763-mock-token-issuer)
         - mock_issuer.py 

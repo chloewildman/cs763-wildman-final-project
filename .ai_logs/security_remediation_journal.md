@@ -11,10 +11,42 @@
 * ### 1\. Defensive Architecture & Crypto Verification (How the Fixes Work)
 
 *Briefly explain how your AI agent implemented your new security controls (asymmetric JWT signature verification, row-level BOLA checks, and input sanitization/database locks). Confirm how you manually verified that no hardcoded keys or weak algorithms were left behind.*
+#### Asymmetric JWT signature verification
+(also in README)
+-  Asymmetric JWT verification (https://www.geeksforgeeks.org/web-tech/json-web-token-jwt/ and https://github.com/schin8/cs763-mock-token-issuer)
+    - mock_issuer.py 
+        - Generates the key pair and the public JSON Web Key (JWK), then signs tokens with the private key on request. The public key is then available at the JSON Web Key Set (JWKS) url.
+    - SecurityConfiguration.java
+        - Line 57-88: Uses Spring Security's Nimbus decoder that allows RS256/ES256. This configures the issuer as specified in application.properties (line 13-15) and docker.compose.yml (line 12-21, 28-33). This JwtDecoder validates `aud` (audience - line 67), `iss` (identity of issuer - line 84), and `exp` (expiration - line 79) claims. It uses the JWKS url for the public key to verify the token signatures.
+        - Line 91-96, 99-151: Authenticates identities using `sub` which represents the "principal" or entity the token is for (https://stackoverflow.com/questions/72518778/what-is-a-jwt-principal). 
+        - Line 136-151: The JWT roles are used to configure Spring authorities (https://docs.spring.io/spring-security/reference/servlet/authorization/architecture.html).
+    - To use it, the token is retrieved from the mock issuer tool (see Postman tests) and then sent with future requests as a bearer token.
 
-> **\[STUDENT EXPLANATION HERE\]**
+#### Row-level authorization checks
+(also in README)
+- Row-level authorization
+    - As it relates directly to JWT, authorization is impacted by the `roles` claims. These roles are then used in:
+        - DiscussionService.java
+            - Line references aren't very effective for this particular file, but "caller" is referenced and passed throughout so that identity and the caller's role can be verified. That identity is used as an immutable representation of the user to also map onto local rules which correspond to row-level authorization (in LocalMembershipRegistry.java, see below).
+        - ProvisionedUserFilter.java
+            - Line 36-56: Checks caller identity to differentiate between admin and non-admin users so that password configuration is required before accessing other resources.
+    - Not directly related to JWT, additional authorization rules are managed by local rules for project/course/lab belonging.
+        - LocalMembershipRegistry.java - this file is hard-coded registration rules for the purposes of testing.
+            - Line 22-29: Project/course/lab relationships are established.
+            - Line 31-39: Membership of each fake user and project/course/lab is hard-coded.
+            - Line 41-59: Used in DiscussionService.java to pass a caller to and check registration to that scope (project, course, lab) 
+            - Line 61-82: Used in DiscussionService.java to pass a resource (such as post) to and check belonging in the given cateogy (project, course, lab)
 
-> In PA2, while distracted by all posts/courses being accessible publicly (CWE-862), I missed that the AI agent did not respect the following note in the project specifications: "...a discussion board or announcement feed can be bound directly to a single specific Project ID, a broad Course ID (encompassing multiple student projects), or an entire overarching Research Lab ID." This bled into PA 3, and I finally noticed while completing Postman requests confirming CWE-862. 
+In PA2, while distracted by all posts/courses being accessible publicly (CWE-862), I missed that the AI agent did not respect the following note in the project specifications: "...a discussion board or announcement feed can be bound directly to a single specific Project ID, a broad Course ID (encompassing multiple student projects), or an entire overarching Research Lab ID." This bled into PA 3, and I finally noticed while completing Postman requests confirming CWE-862 and attempted to fix it in the post-measured hardening tag. 
+
+#### Input sanitization
+InputSanitizer.java sets up two possible sanitization policies. One is for fields which are not expected to retain HTML markup, while the other retains harmless HTML markup for rich text fields (after post-measured hardening was completed). The clean() method is used for input other than post/comment bodies, and cleanRichText() is used for post/comment bodies.
+
+#### Application-layer encryption
+The agent designed FieldEncryptionService.java to encrypt and decrypt the moderation note using AES-256 throughout DiscussionService.java. FIELD_ENCRYPTION_KEY is only in env.example as an example, .env is in gitignore, and FIELD_ENCRYPTION_KEY must be set as an environment variable before running the service (see README running instructions). 
+
+#### Hardcoded keys/weak algorithms
+In the line-by-line review of my code, I did not note any hardcoded keys or weak algorithms. The JWT configuration has an allowlist of RS256 and ES256, and keys are added to gitignore, so they are not tracked.
 
 ---
 
@@ -22,11 +54,11 @@
 
 *\*Log the manual exploit re-tests (e.g., forged JWTs, cross-user BOLA attempts) and SAST re-scans you ran by hand to prove your Phase 2 CWEs are closed.\**
 
-> I asked the agent to provide me a few tests to help get me started, please see AI logs. 
+I asked the agent to provide me a few tests to help get me started, please see AI logs. 
 
-> CWE-1004 not testable, cookies not used (see remediation analysis template). 
+CWE-1004 not testable, cookies not used (see remediation analysis template). 
 
-> CWE-204 not testable, no registration endpoint, and login endpoint only checks JWT rather than username and password for compatibility with token issuer.
+CWE-204 not testable, no registration endpoint, and login endpoint only checks JWT rather than username and password for compatibility with token issuer.
 
 ---
 
@@ -60,7 +92,7 @@
 
 
 <b>POST-MEASURED HARDENING</b>
-
+-
 | Date | Target Endpoint / CWE | Negative Test / Re-Scan Method | Verified Outcome |
 | :---- | :---- | :---- | :---- |
 | *\[2026-11-29\]* | *`POST /discussions/posts` (CWE-79)* | *Created a post with both harmless and harmful HTML markup* |  *Succeeded (`201 Created`) script tags and harmful image tag are sanitized and only generic formatting tags remain.* |
