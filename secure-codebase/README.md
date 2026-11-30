@@ -10,7 +10,7 @@ Human Contribution: 40% (Deliverables section)
 ## Deliverables
 - prompt-architecture.md
     - Test/production order listed here
-    - You can find complete [own] and [peer] prompts in .ai_logs/
+    - You can find complete [own] and [peer] prompts in ./.ai_logs/
 - secure-codebase/
     - The revised, security-hardened codebase
 - Application-layer encryption of the designated sensitive field 
@@ -39,9 +39,10 @@ Human Contribution: 40% (Deliverables section)
 - cross_service_remediation_analysis.md
     - Peer repository did not have Semgrep findings, so table is a reflection of code addressing CWEs/STRIDE from prompt.
 - AI usage
-    - The security-remediation-journal.md can be found in .ai_logs/
+    - The security-remediation-journal.md can be found in ./.ai_logs/
     - AI headers - applied AI headers to all source code EXCEPT source code in mock-token-issuer, as it is not mine.
     - As with PA2, both JSON files of agent use and images of the chat blocks can be found in project-3-release
+- Pipeline logs can be found in ./pipeline logs/
 
 I continued to use the agent to harden my own repository based on my findings from pa3-measured.
 
