@@ -1,0 +1,1351 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.1",
+	"@generated": "Thu, 3 Dec 2026 15:13:03",
+	"created": "2026-12-03T15:13:03.756707275Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "http://secure-codebase-zap:8080",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "99"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://secure-codebase-zap:8080",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://secure-codebase-zap:8080",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "98"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://secure-codebase-zap:8080",
+			"key": "insight.endpoint.method.DELETE",
+			"description": "Percentage of endpoints with method DELETE",
+			"statistic": "4"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://secure-codebase-zap:8080",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "58"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://secure-codebase-zap:8080",
+			"key": "insight.endpoint.method.PATCH",
+			"description": "Percentage of endpoints with method PATCH",
+			"statistic": "4"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://secure-codebase-zap:8080",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "24"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://secure-codebase-zap:8080",
+			"key": "insight.endpoint.method.PUT",
+			"description": "Percentage of endpoints with method PUT",
+			"statistic": "7"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://secure-codebase-zap:8080",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "85"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://secure-codebase-zap:8080",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "1"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://secure-codebase-zap:8080",
+			"@host": "secure-codebase-zap",
+			"@port": "8080",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-1",
+					"alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
+					"instances":[ 
+						{
+							"id": "36",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186",
+							"method": "DELETE",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://secure-codebase-zap:8080/api/v1/auth/me",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/auth\/me",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "34",
+							"uri": "http://secure-codebase-zap:8080/api/v1/admin/users",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/admin\/users ()({username,role})",
+							"method": "POST",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "37",
+							"uri": "http://secure-codebase-zap:8080/api/v1/auth/login",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/auth\/login",
+							"method": "POST",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments ()({message})",
+							"method": "POST",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "30"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 403 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "4825",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4814",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "48",
+							"uri": "http://secure-codebase-zap:8080",
+							"nodeName": "http:\/\/secure-codebase-zap:8080",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "5076",
+							"uri": "http://secure-codebase-zap:8080",
+							"nodeName": "http:\/\/secure-codebase-zap:8080",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4827",
+							"uri": "http://secure-codebase-zap:8080/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "25",
+							"uri": "http://secure-codebase-zap:8080/3551011375632235857",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/3551011375632235857",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "60",
+							"uri": "http://secure-codebase-zap:8080/api",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "5091",
+							"uri": "http://secure-codebase-zap:8080/api",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4829",
+							"uri": "http://secure-codebase-zap:8080/api/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
+							"uri": "http://secure-codebase-zap:8080/api/1772619295677346918",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/1772619295677346918",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "78",
+							"uri": "http://secure-codebase-zap:8080/api/v1",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "5099",
+							"uri": "http://secure-codebase-zap:8080/api/v1",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4832",
+							"uri": "http://secure-codebase-zap:8080/api/v1/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "27",
+							"uri": "http://secure-codebase-zap:8080/api/v1/192867379665689609",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/192867379665689609",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "94",
+							"uri": "http://secure-codebase-zap:8080/api/v1/admin",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/admin",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "5119",
+							"uri": "http://secure-codebase-zap:8080/api/v1/admin",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/admin",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4835",
+							"uri": "http://secure-codebase-zap:8080/api/v1/admin/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/admin\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
+							"uri": "http://secure-codebase-zap:8080/api/v1/admin/7040776469201067754",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/admin\/7040776469201067754",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "5453",
+							"uri": "http://secure-codebase-zap:8080/api/v1/admin/actuator/health",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/admin\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4833",
+							"uri": "http://secure-codebase-zap:8080/api/v1/admin/audit-logs/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/admin\/audit-logs\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "106",
+							"uri": "http://secure-codebase-zap:8080/api/v1/auth",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/auth",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "5127",
+							"uri": "http://secure-codebase-zap:8080/api/v1/auth",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/auth",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4836",
+							"uri": "http://secure-codebase-zap:8080/api/v1/auth/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/auth\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "http://secure-codebase-zap:8080/api/v1/auth/6092917490915417387",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/auth\/6092917490915417387",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "4837",
+							"uri": "http://secure-codebase-zap:8080/api/v1/auth/me/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/auth\/me\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "121",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "5144",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4839",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/6066507153540318825",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/6066507153540318825",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "5150",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts?keyword=zap&projectId=projectId&courseId=courseId&labId=labId&category=ACADEMIC_ANNOUNCEMENT&authorHandle=authorHandle&from=from&to=to",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts (authorHandle,category,courseId,from,keyword,labId,projectId,to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3853",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts?keyword=zap&projectId=zj+7511*6082+zj&courseId=courseId&labId=labId&category=ACADEMIC_ANNOUNCEMENT&authorHandle=authorHandle&from=from&to=to",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts (authorHandle,category,courseId,from,keyword,labId,projectId,to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4842",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "32",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/6472705618547916152",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/6472705618547916152",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4841",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "35",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/5307984012826191900",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/5307984012826191900",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "155",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "5161",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments?keyword=zap&authorHandle=authorHandle&from=from&to=to&format=json",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments (authorHandle,format,from,keyword,to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4980",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments?keyword=ZAP&authorHandle=authorHandle&from=from&to=to&format=json",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments (authorHandle,format,from,keyword,to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4843",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4844",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "41",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd/8767679803839308765",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd\/8767679803839308765",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "40",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/969994508399088459",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/969994508399088459",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "164",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/not-a-uuid",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "5170",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/not-a-uuid",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4848",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/not-a-uuid\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "42",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/5250924001773029009",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/not-a-uuid\/5250924001773029009",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "177",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "4989",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4851",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "43",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/1120729586981870288",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/1120729586981870288",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "187",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/projects",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/projects",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "4991",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/projects",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/projects",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4852",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/projects/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/projects\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "44",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/projects/6594575928697195252",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/projects\/6594575928697195252",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "190",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-e141a4425785440c",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/projects\/zap-e141a4425785440c",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "4997",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-e141a4425785440c",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/projects\/zap-e141a4425785440c",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4854",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-e141a4425785440c/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/projects\/zap-e141a4425785440c\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "45",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-e141a4425785440c/1024303416414335242",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/projects\/zap-e141a4425785440c\/1024303416414335242",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-e141a4425785440c/timeline?keyword=zap&category=ACADEMIC_ANNOUNCEMENT&from=from&to=to",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/projects\/zap-e141a4425785440c\/timeline (category,from,keyword,to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "5002",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-e141a4425785440c/timeline?keyword=ZAP&category=ACADEMIC_ANNOUNCEMENT&from=from&to=to",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/projects\/zap-e141a4425785440c\/timeline (category,from,keyword,to)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4855",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-e141a4425785440c/timeline/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/scopes\/projects\/zap-e141a4425785440c\/timeline\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd/moderation",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd\/moderation ()({status,note})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "5070",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd/moderation",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd\/moderation ()({status,note})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4816",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd/moderation/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd\/moderation\/ ()({status,note})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/moderation",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/moderation ()({status,note})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "5069",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/moderation",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/moderation ()({status,note})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4820",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/moderation/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/moderation\/ ()({status,note})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "53",
+							"uri": "http://secure-codebase-zap:8080/api/v1/admin/users",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/admin\/users ()({username,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "1210",
+							"uri": "http://secure-codebase-zap:8080/api/v1/admin/users",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/admin\/users ()({username,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "5061",
+							"uri": "http://secure-codebase-zap:8080/api/v1/admin/users",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/admin\/users ()({username,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4815",
+							"uri": "http://secure-codebase-zap:8080/api/v1/admin/users/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/admin\/users\/ ()({username,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "4812",
+							"uri": "http://secure-codebase-zap:8080/api/v1/auth/login/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/auth\/login\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts ()({title,body,category,tags:[],projectId,courseId,labId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4985",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts ()({title,body,category,tags:[],projectId,courseId,labId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "55",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts ()({title,body,category})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "5075",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts ()({title,body,category})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4822",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/ ()({title,body,category,tags:[],projectId,courseId,labId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "4823",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/ ()({title,body,category})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments ()({message,parentCommentId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "5064",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments ()({message,parentCommentId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "584",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments ()({message})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "52",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments ()({message})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "5068",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments ()({message})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4813",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/ ()({message,parentCommentId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "4818",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/ ()({message})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "54",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/not-a-uuid\/comments ()({message})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "5071",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/not-a-uuid\/comments ()({message})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4821",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/not-a-uuid\/comments\/ ()({message})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "3591",
+							"uri": "http://secure-codebase-zap:8080/computeMetadata/v1/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/computeMetadata\/v1\/ ()({username,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "3581",
+							"uri": "http://secure-codebase-zap:8080/latest/meta-data/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/latest\/meta-data\/ ()({username,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "3667",
+							"uri": "http://secure-codebase-zap:8080/metadata/instance",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/metadata\/instance ()({username,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "3681",
+							"uri": "http://secure-codebase-zap:8080/metadata/v1",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/metadata\/v1 ()({username,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "3615",
+							"uri": "http://secure-codebase-zap:8080/opc/v1/instance/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/opc\/v1\/instance\/ ()({username,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "3638",
+							"uri": "http://secure-codebase-zap:8080/opc/v2/instance/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/opc\/v2\/instance\/ ()({username,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "3704",
+							"uri": "http://secure-codebase-zap:8080/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/openstack\/latest\/meta_data.json ()({username,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://secure-codebase-zap:8080/api/v1/auth/password",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/auth\/password ()({password})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "5062",
+							"uri": "http://secure-codebase-zap:8080/api/v1/auth/password",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/auth\/password ()({password})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4817",
+							"uri": "http://secure-codebase-zap:8080/api/v1/auth/password/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/auth\/password\/ ()({password})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "16",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186 ()({title,body,category,tags:[],projectId,courseId,labId})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "46",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186 ()({title,body,category,tags:[],projectId,courseId,labId})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4987",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186 ()({title,body,category,tags:[],projectId,courseId,labId})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4826",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/ ()({title,body,category,tags:[],projectId,courseId,labId})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd ()({message})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "5066",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd ()({message})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4819",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd/",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments\/66d1dd19-c21e-4ddc-8a6d-a1a0d21117fd\/ ()({message})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						}
+					],
+					"count": "109",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "4882"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "8",
+							"uri": "http://secure-codebase-zap:8080/api/v1/auth/me",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/auth\/me",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts ()({title,body,category})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments ()({message,parentCommentId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/84ddeb74-df93-4ec5-9573-eaf3aeba0186/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/84ddeb74-df93-4ec5-9573-eaf3aeba0186\/comments ()({message})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://secure-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments",
+							"nodeName": "http:\/\/secure-codebase-zap:8080\/api\/v1\/discussions\/posts\/not-a-uuid\/comments ()({message})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "1"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

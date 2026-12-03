@@ -1,0 +1,792 @@
+
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Functional Discussion API",
+    "version": "1.0.0",
+    "description": "Compose ZAP uses this definition with temporary records and live IDs. For host-run ZAP, change servers[0].url to http://localhost:8001. Replace the reusable PostId, CommentId, and ScopeId examples below with IDs from existing records."
+  },
+  "servers": [
+    {
+      "url": "http://functional-codebase-zap:8080"
+    }
+  ],
+  "security": [
+    {
+      "sessionCookie": [],
+      "csrfHeader": []
+    }
+  ],
+  "paths": {
+    "/api/v1/auth/csrf": {
+      "get": {
+        "operationId": "getCsrfToken",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "CSRF token and XSRF-TOKEN cookie."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "registerUser",
+        "security": [
+          {
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserRegistrationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Student account created."
+          },
+          "400": {
+            "description": "Invalid registration data or CSRF token."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "login",
+        "description": "The ZAP hook authenticates before scanning. This endpoint is excluded from active scanning to protect that session.",
+        "security": [
+          {
+            "csrfHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserLoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authenticated user."
+          },
+          "401": {
+            "description": "Invalid credentials."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "getCurrentUser",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current user identity."
+          },
+          "401": {
+            "description": "Authentication required."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "description": "Excluded from ZAP active scanning because it invalidates the scan session.",
+        "responses": {
+          "204": {
+            "description": "Session ended."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users": {
+      "post": {
+        "operationId": "provisionUser",
+        "description": "Administrator role required.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserProvisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User provisioned."
+          },
+          "403": {
+            "description": "Administrator role required."
+          }
+        }
+      }
+    },
+    "/api/v1/discussions/posts": {
+      "get": {
+        "operationId": "listPosts",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Keyword"
+          },
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/CourseId"
+          },
+          {
+            "$ref": "#/components/parameters/LabId"
+          },
+          {
+            "$ref": "#/components/parameters/Category"
+          },
+          {
+            "$ref": "#/components/parameters/AuthorHandle"
+          },
+          {
+            "$ref": "#/components/parameters/From"
+          },
+          {
+            "$ref": "#/components/parameters/To"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching posts."
+          }
+        }
+      },
+      "post": {
+        "operationId": "createPost",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Post created."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "CSRF check failed."
+          }
+        }
+      }
+    },
+    "/api/v1/discussions/posts/{postId}": {
+      "get": {
+        "operationId": "getPost",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PostId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Post details."
+          },
+          "404": {
+            "description": "Post not found."
+          }
+        }
+      },
+      "put": {
+        "operationId": "updatePost",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PostId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Post updated."
+          },
+          "403": {
+            "description": "Authentication, ownership, or CSRF check failed."
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deletePost",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PostId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Post deleted."
+          },
+          "403": {
+            "description": "Authentication, ownership, or CSRF check failed."
+          }
+        }
+      }
+    },
+    "/api/v1/discussions/scopes/{scopeType}/{scopeId}/timeline": {
+      "get": {
+        "operationId": "getScopeTimeline",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ScopeType"
+          },
+          {
+            "$ref": "#/components/parameters/ScopeId"
+          },
+          {
+            "$ref": "#/components/parameters/Keyword"
+          },
+          {
+            "$ref": "#/components/parameters/Category"
+          },
+          {
+            "$ref": "#/components/parameters/From"
+          },
+          {
+            "$ref": "#/components/parameters/To"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Posts in the requested scope."
+          },
+          "400": {
+            "description": "Unsupported scope type."
+          }
+        }
+      }
+    },
+    "/api/v1/discussions/posts/{postId}/comments": {
+      "get": {
+        "operationId": "listComments",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PostId"
+          },
+          {
+            "$ref": "#/components/parameters/Keyword"
+          },
+          {
+            "$ref": "#/components/parameters/AuthorHandle"
+          },
+          {
+            "$ref": "#/components/parameters/From"
+          },
+          {
+            "$ref": "#/components/parameters/To"
+          },
+          {
+            "$ref": "#/components/parameters/Format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comments as JSON or text."
+          }
+        }
+      },
+      "post": {
+        "operationId": "createComment",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PostId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Comment created."
+          },
+          "403": {
+            "description": "Authentication, ownership, or CSRF check failed."
+          }
+        }
+      }
+    },
+    "/api/v1/discussions/posts/{postId}/comments/{commentId}": {
+      "get": {
+        "operationId": "getComment",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PostId"
+          },
+          {
+            "$ref": "#/components/parameters/CommentId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comment details."
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateComment",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PostId"
+          },
+          {
+            "$ref": "#/components/parameters/CommentId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Comment updated."
+          },
+          "403": {
+            "description": "Authentication, ownership, or CSRF check failed."
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteComment",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PostId"
+          },
+          {
+            "$ref": "#/components/parameters/CommentId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Comment deleted."
+          },
+          "403": {
+            "description": "Authentication, ownership, or CSRF check failed."
+          }
+        }
+      }
+    },
+    "/api/v1/discussions/posts/{postId}/moderation": {
+      "patch": {
+        "operationId": "moderatePost",
+        "description": "Faculty or administrator role required.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PostId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModerationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Moderation applied."
+          },
+          "403": {
+            "description": "Role or CSRF check failed."
+          }
+        }
+      }
+    },
+    "/api/v1/discussions/posts/{postId}/comments/{commentId}/moderation": {
+      "patch": {
+        "operationId": "moderateComment",
+        "description": "Faculty or administrator role required.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PostId"
+          },
+          {
+            "$ref": "#/components/parameters/CommentId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModerationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Moderation applied."
+          },
+          "403": {
+            "description": "Role or CSRF check failed."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "JSESSIONID"
+      },
+      "csrfHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-XSRF-TOKEN"
+      }
+    },
+    "parameters": {
+      "PostId": {
+        "name": "postId",
+        "in": "path",
+        "required": true,
+        "description": "Replace this placeholder with the id returned by POST /api/v1/discussions/posts when running a manual scan.",
+        "schema": {
+          "type": "string",
+          "format": "uuid",
+          "example": "00000000-0000-4000-8000-000000000001"
+        }
+      },
+      "CommentId": {
+        "name": "commentId",
+        "in": "path",
+        "required": true,
+        "description": "Replace this placeholder with the id returned by POST /api/v1/discussions/posts/{postId}/comments when running a manual scan.",
+        "schema": {
+          "type": "string",
+          "format": "uuid",
+          "example": "00000000-0000-4000-8000-000000000002"
+        }
+      },
+      "ScopeType": {
+        "name": "scopeType",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "projects",
+            "courses",
+            "labs"
+          ],
+          "example": "projects"
+        }
+      },
+      "ScopeId": {
+        "name": "scopeId",
+        "in": "path",
+        "required": true,
+        "description": "Use the projectId, courseId, or labId of a seeded post.",
+        "schema": {
+          "type": "string",
+          "example": "zap-project"
+        }
+      },
+      "Keyword": {
+        "name": "keyword",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "example": "zap"
+        }
+      },
+      "ProjectId": {
+        "name": "projectId",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "CourseId": {
+        "name": "courseId",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "LabId": {
+        "name": "labId",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Category": {
+        "name": "category",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "ACADEMIC_ANNOUNCEMENT",
+            "PROJECT_UPDATE_BLOG"
+          ]
+        }
+      },
+      "AuthorHandle": {
+        "name": "authorHandle",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "From": {
+        "name": "from",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "To": {
+        "name": "to",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "Format": {
+        "name": "format",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "json",
+            "text"
+          ],
+          "default": "json"
+        }
+      }
+    },
+    "schemas": {
+      "PostRequest": {
+        "type": "object",
+        "required": [
+          "title",
+          "body",
+          "category"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "example": "ZAP disposable post"
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 100000,
+            "example": "Temporary record created for the scan."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "ACADEMIC_ANNOUNCEMENT",
+              "PROJECT_UPDATE_BLOG"
+            ],
+            "example": "PROJECT_UPDATE_BLOG"
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "maxLength": 50
+            }
+          },
+          "projectId": {
+            "type": "string",
+            "maxLength": 100,
+            "example": "zap-project"
+          },
+          "courseId": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "labId": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      },
+      "CommentRequest": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 10000,
+            "example": "Temporary scan comment."
+          },
+          "parentCommentId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        }
+      },
+      "CommentUpdateRequest": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 10000
+          }
+        }
+      },
+      "ModerationRequest": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "VISIBLE",
+              "HIDDEN"
+            ]
+          }
+        }
+      },
+      "UserRegistrationRequest": {
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "properties": {
+          "username": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{3,30}$",
+            "example": "zap-test-user"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 72,
+            "example": "ZAP-test-password-1!"
+          }
+        }
+      },
+      "UserLoginRequest": {
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 30,
+            "example": "not-a-zap-account"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 72,
+            "example": "Not-a-valid-password-1!"
+          }
+        }
+      },
+      "UserProvisionRequest": {
+        "type": "object",
+        "required": [
+          "username",
+          "password",
+          "role"
+        ],
+        "properties": {
+          "username": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{3,30}$"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 72
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "STUDENT",
+              "FACULTY",
+              "ADMIN"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -19,12 +19,33 @@ services:
       ALG: RS256
     volumes:
       - issuer-keys:/app/keys
-  
+
+  functional-codebase:
+    build:
+      context: ./functional-codebase
+    ports:
+      - "127.0.0.1:8001:8080"
+    environment:
+      APP_BOOTSTRAP_ADMIN_USERNAME: ${FUNCTIONAL_BOOTSTRAP_ADMIN_USERNAME:-}
+      APP_BOOTSTRAP_ADMIN_PASSWORD: ${FUNCTIONAL_BOOTSTRAP_ADMIN_PASSWORD:-}
+    volumes:
+      - functional-codebase-data:/app/data
+
+  functional-codebase-zap:
+    profiles: ["zap"]
+    build:
+      context: ./functional-codebase
+    environment:
+      APP_BOOTSTRAP_ADMIN_USERNAME: ${FUNCTIONAL_BOOTSTRAP_ADMIN_USERNAME:-}
+      APP_BOOTSTRAP_ADMIN_PASSWORD: ${FUNCTIONAL_BOOTSTRAP_ADMIN_PASSWORD:-}
+    tmpfs:
+      - /app/data:uid=10001,gid=10001,mode=700
+
   server:
     build:
       context: ./secure-codebase
     ports:
-      - 8080:8080
+      - "127.0.0.1:8002:8080"
     depends_on:
       - mock-token-issuer
     environment:
@@ -32,9 +53,79 @@ services:
       JWT_ISSUER: http://localhost:9000
       JWT_AUDIENCE: cs763-api
       FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:-}
+    volumes:
+      - secure-codebase-data:/app/data
+
+  secure-codebase-zap:
+    profiles: ["zap"]
+    build:
+      context: ./secure-codebase
+    depends_on:
+      - mock-token-issuer
+    environment:
+      JWT_JWK_SET_URI: http://mock-token-issuer:9000/.well-known/jwks.json
+      JWT_ISSUER: http://localhost:9000
+      JWT_AUDIENCE: cs763-api
+      FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:-}
+      APP_RATE_LIMIT_MAX_REQUESTS: "5000"
+      APP_RATE_LIMIT_WINDOW: 60s
+      APP_RATE_LIMIT_LOCKOUT: 10s
+      APP_RATE_LIMIT_EXPENSIVE_MIN_INTERVAL: 0ms
+    tmpfs:
+      - /app/data:uid=10001,gid=10001,mode=700
+
+  zap-functional-scan:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles: ["zap"]
+    depends_on:
+      - functional-codebase-zap
+    environment:
+      ZAP_APP_KIND: functional
+      ZAP_TARGET_BASE_URL: http://functional-codebase-zap:8080
+      ZAP_FUNCTIONAL_USERNAME: ${FUNCTIONAL_BOOTSTRAP_ADMIN_USERNAME:-}
+      ZAP_FUNCTIONAL_PASSWORD: ${FUNCTIONAL_BOOTSTRAP_ADMIN_PASSWORD:-}
+      ZAP_TRAFFIC_LOG_FILE: /zap/wrk/project-4/dast-scan-results/functional-zap-traffic.jsonl
+      ZAP_FUZZ_LOG_FILE: /zap/wrk/project-4/dast-scan-results/functional-api-fuzz.jsonl
+    volumes:
+      - .:/zap/wrk:rw
+    working_dir: /zap/wrk
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - >-
+        cp /zap/wrk/project-4/functional-openapi.json /tmp/functional-openapi.json &&
+        exec zap-api-scan.py -t /tmp/functional-openapi.json -f openapi
+        --hook=/zap/wrk/project-4/zap-auth.py
+        -J /zap/wrk/project-4/dast-scan-results/functional-zap-report.json
+        -r /zap/wrk/project-4/dast-scan-results/functional-zap-report.html -I -T 5
+
+  zap-secure-scan:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles: ["zap"]
+    depends_on:
+      - secure-codebase-zap
+      - mock-token-issuer
+    environment:
+      ZAP_APP_KIND: secure
+      ZAP_TARGET_BASE_URL: http://secure-codebase-zap:8080
+      ZAP_TOKEN_ISSUER_URL: http://mock-token-issuer:9000
+      ZAP_TRAFFIC_LOG_FILE: /zap/wrk/project-4/dast-scan-results/secure-zap-traffic.jsonl
+      ZAP_FUZZ_LOG_FILE: /zap/wrk/project-4/dast-scan-results/secure-api-fuzz.jsonl
+    volumes:
+      - .:/zap/wrk:rw
+    working_dir: /zap/wrk
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - >-
+        cp /zap/wrk/project-4/secure-openapi.json /tmp/secure-openapi.json &&
+        exec zap-api-scan.py -t /tmp/secure-openapi.json -f openapi
+        --hook=/zap/wrk/project-4/zap-auth.py
+        -J /zap/wrk/project-4/dast-scan-results/secure-zap-report.json
+        -r /zap/wrk/project-4/dast-scan-results/secure-zap-report.html -I -T 5
 
 volumes:
   issuer-keys:
+  functional-codebase-data:
+  secure-codebase-data:
 # The commented out section below is an example of how to define a PostgreSQL
 # database that your application can use. `depends_on` tells Docker Compose to
 # start the database before your application. The `db-data` volume persists the
