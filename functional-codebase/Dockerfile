@@ -1,12 +1,14 @@
+# syntax=docker/dockerfile:1
+
 FROM maven:3.9-eclipse-temurin-25 AS package
 
 WORKDIR /build
 
 COPY pom.xml .
-RUN mvn -B dependency:go-offline
+RUN --mount=type=cache,id=maven-repository,target=/root/.m2,sharing=locked mvn -B dependency:go-offline
 
 COPY src ./src
-RUN mvn -B package && mv target/*.jar target/app.jar
+RUN --mount=type=cache,id=maven-repository,target=/root/.m2,sharing=locked mvn -B package && mv target/*.jar target/app.jar
 
 FROM eclipse-temurin:25-jre-jammy AS final
 
