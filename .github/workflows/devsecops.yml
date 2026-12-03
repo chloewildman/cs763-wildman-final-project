@@ -93,7 +93,7 @@ jobs:
             echo "FUNCTIONAL_BOOTSTRAP_ADMIN_PASSWORD=ZAPscan-1-$(openssl rand -hex 12)"
           } >> "$GITHUB_ENV"
       - name: Prepare report output directory
-        run: chmod a+rwX project-4
+        run: chmod a+rwX project-4/dast-scan-results
       - name: Start isolated API scan targets
         run: docker compose --profile zap up -d --build mock-token-issuer functional-codebase-zap secure-codebase-zap
       - name: Scan functional-codebase with ZAP

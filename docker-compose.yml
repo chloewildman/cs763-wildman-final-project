@@ -88,7 +88,7 @@ services:
       ZAP_FUZZ_LOG_FILE: /zap/wrk/project-4/dast-scan-results/functional-api-fuzz.jsonl
     volumes:
       - .:/zap/wrk:rw
-    working_dir: /zap/wrk
+    working_dir: /tmp
     entrypoint: ["/bin/bash", "-c"]
     command:
       - >-
@@ -112,7 +112,7 @@ services:
       ZAP_FUZZ_LOG_FILE: /zap/wrk/project-4/dast-scan-results/secure-api-fuzz.jsonl
     volumes:
       - .:/zap/wrk:rw
-    working_dir: /zap/wrk
+    working_dir: /tmp
     entrypoint: ["/bin/bash", "-c"]
     command:
       - >-
