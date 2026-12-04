@@ -18,6 +18,30 @@ import uuid
 _DIRECT_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 _SCAN_AUTH_HEADERS = None
 _SCAN_POST_ID = None
+_FUZZ_RESPONSE_BODY_LIMIT = 256 * 1024
+_HEALTH_PROBE_ATTEMPTS = 3
+
+_STACK_TRACE_PATTERNS = (
+    (
+        "java-stack-frame",
+        re.compile(
+            r"(?m)^\s*at\s+[\w.$]+\([^)\r\n]*\.(?:java|kt|groovy)"
+            r"(?::\d+)?\)"
+        ),
+    ),
+    (
+        "java-cause-chain",
+        re.compile(r"(?m)^\s*Caused by:\s+[\w.$]+"),
+    ),
+    (
+        "spring-trace-field",
+        re.compile(r"""(?i)["']trace["']\s*:\s*["']"""),
+    ),
+    (
+        "java-thread-exception",
+        re.compile(r"(?m)^Exception in thread\s+.+"),
+    ),
+)
 
 
 def _json_request(url, method="GET", payload=None, headers=None, opener=None):
@@ -299,7 +323,6 @@ def zap_started(zap, target):
             zap, base_url, target
         )
     _run_boundary_fuzzer(
-        zap,
         kind,
         base_url,
         os.environ.get("ZAP_FUZZ_LOG_FILE", ""),
@@ -308,71 +331,99 @@ def zap_started(zap, target):
     )
 
 
-def _zap_response_message(response):
-    if isinstance(response, list) and len(response) == 1:
-        message = response[0]
-    elif isinstance(response, dict):
-        message = response
-    else:
-        raise RuntimeError("ZAP Core sendRequest returned an invalid response.")
-    if not isinstance(message, dict):
-        raise RuntimeError("ZAP Core sendRequest returned an invalid response.")
-    return message
-
-
-def _response_status(response_header):
-    response_line = response_header.splitlines()[0] if response_header else ""
-    match = re.match(r"^HTTP/\S+\s+(\d{3})(?:\s+(.*))?$", response_line)
-    if not match:
-        return None, None
-    return int(match.group(1)), match.group(2)
-
-
-def _send_zap_request(zap, base_url, method, path, body, auth_headers):
-    target_url = base_url + path
-    target_parts = urllib.parse.urlsplit(target_url)
-    request_lines = [
-        "{} {} HTTP/1.1".format(method, target_url),
-        "Host: {}".format(target_parts.netloc),
-        "Accept: application/json",
-    ]
-    body_text = ""
-    if body is not None:
-        body_text = json.dumps(body, separators=(",", ":"), ensure_ascii=True)
-        request_lines.extend(
-            [
-                "Content-Type: application/json",
-                "Content-Length: {}".format(len(body_text.encode("utf-8"))),
-            ]
-        )
-    request_lines.extend(
-        "{}: {}".format(name, value) for name, value in auth_headers.items()
+def _read_fuzz_response_body(response):
+    body = response.read(_FUZZ_RESPONSE_BODY_LIMIT + 1)
+    truncated = len(body) > _FUZZ_RESPONSE_BODY_LIMIT
+    return (
+        body[:_FUZZ_RESPONSE_BODY_LIMIT].decode("utf-8", errors="replace"),
+        truncated,
     )
-    request_lines.extend(["Connection: close", "", body_text])
-    raw_request = "\r\n".join(request_lines)
-    response = zap.core.send_request(raw_request, followredirects=False)
-    return _zap_response_message(response)
 
 
-def _run_boundary_fuzzer(zap, kind, base_url, output_file, auth_headers, post_id):
+def _send_fuzz_request(base_url, method, path, body, auth_headers):
+    request_headers = {"Accept": "application/json"}
+    request_headers.update(auth_headers)
+    request_body = None
+    if body is not None:
+        request_body = json.dumps(
+            body, separators=(",", ":"), ensure_ascii=True
+        ).encode("utf-8")
+        request_headers["Content-Type"] = "application/json"
+
+    request = urllib.request.Request(
+        base_url + path,
+        data=request_body,
+        headers=request_headers,
+        method=method,
+    )
+    try:
+        with _DIRECT_OPENER.open(request, timeout=10) as response:
+            response_body, truncated = _read_fuzz_response_body(response)
+            return (
+                response.status,
+                response.reason,
+                response_body,
+                None,
+                truncated,
+            )
+    except urllib.error.HTTPError as error:
+        with error:
+            response_body, truncated = _read_fuzz_response_body(error)
+        return error.code, error.reason, response_body, None, truncated
+    except OSError as error:
+        return None, None, "", type(error).__name__, False
+
+
+def _stack_trace_signatures(response_body):
+    normalized_body = (
+        response_body.replace("\\r\\n", "\n")
+        .replace("\\n", "\n")
+        .replace("\\t", "\t")
+    )
+    return [
+        name
+        for name, pattern in _STACK_TRACE_PATTERNS
+        if pattern.search(normalized_body)
+    ]
+
+
+def _probe_authenticated_target(base_url, auth_headers):
+    statuses = []
+    transport_errors = []
+    for attempt in range(_HEALTH_PROBE_ATTEMPTS):
+        status, _, _, transport_error, _ = _send_fuzz_request(
+            base_url,
+            "GET",
+            "/api/v1/auth/me",
+            None,
+            auth_headers,
+        )
+        statuses.append(status)
+        transport_errors.append(transport_error)
+        if status == 200:
+            break
+        if attempt + 1 < _HEALTH_PROBE_ATTEMPTS:
+            time.sleep(0.5)
+    return statuses, transport_errors
+
+
+def _run_boundary_fuzzer(kind, base_url, output_file, auth_headers, post_id):
     if not output_file:
         raise RuntimeError("ZAP_FUZZ_LOG_FILE must be configured.")
     if not auth_headers or not post_id:
         raise RuntimeError("ZAP fuzzer requires the verified scan authentication and seeded post.")
 
-    auth_response = _send_zap_request(
-        zap,
+    auth_status, _, _, auth_transport_error, _ = _send_fuzz_request(
         base_url,
         "GET",
         "/api/v1/auth/me",
         None,
         auth_headers,
     )
-    auth_status, _ = _response_status(auth_response.get("responseHeader", ""))
     if auth_status != 200:
         raise RuntimeError(
-            "ZAP fuzzer authentication preflight failed with HTTP {}.".format(
-                auth_status
+            "ZAP fuzzer authentication preflight failed with HTTP {} ({}).".format(
+                auth_status, auth_transport_error or "unexpected response"
             )
         )
 
@@ -398,6 +449,20 @@ def _run_boundary_fuzzer(zap, kind, base_url, output_file, auth_headers, post_id
             "body": dict(valid_post, title=7),
         },
         {
+            "name": "post-title-object",
+            "mutation": "title=object",
+            "method": "POST",
+            "path": "/api/v1/discussions/posts",
+            "body": dict(valid_post, title={"nested": "value"}),
+        },
+        {
+            "name": "post-title-missing",
+            "mutation": "title=missing",
+            "method": "POST",
+            "path": "/api/v1/discussions/posts",
+            "body": {"body": valid_post["body"], "category": valid_post["category"]},
+        },
+        {
             "name": "post-title-over-limit",
             "mutation": "title=201 characters",
             "method": "POST",
@@ -419,6 +484,20 @@ def _run_boundary_fuzzer(zap, kind, base_url, output_file, auth_headers, post_id
             "body": dict(valid_post, category="ZAP_INVALID_CATEGORY"),
         },
         {
+            "name": "post-tags-wrong-type",
+            "mutation": "tags=object",
+            "method": "POST",
+            "path": "/api/v1/discussions/posts",
+            "body": dict(valid_post, tags={"unexpected": "object"}),
+        },
+        {
+            "name": "post-root-array",
+            "mutation": "body=array",
+            "method": "POST",
+            "path": "/api/v1/discussions/posts",
+            "body": [valid_post],
+        },
+        {
             "name": "comment-message-null",
             "mutation": "message=null",
             "method": "POST",
@@ -431,6 +510,27 @@ def _run_boundary_fuzzer(zap, kind, base_url, output_file, auth_headers, post_id
             "method": "POST",
             "path": "/api/v1/discussions/posts/{}/comments".format(post_id),
             "body": {"message": 7},
+        },
+        {
+            "name": "comment-message-object",
+            "mutation": "message=object",
+            "method": "POST",
+            "path": "/api/v1/discussions/posts/{}/comments".format(post_id),
+            "body": {"message": {"nested": "value"}},
+        },
+        {
+            "name": "comment-message-missing",
+            "mutation": "message=missing",
+            "method": "POST",
+            "path": "/api/v1/discussions/posts/{}/comments".format(post_id),
+            "body": {},
+        },
+        {
+            "name": "comment-root-array",
+            "mutation": "body=array",
+            "method": "POST",
+            "path": "/api/v1/discussions/posts/{}/comments".format(post_id),
+            "body": [valid_comment],
         },
         {
             "name": "comment-message-over-limit",
@@ -460,20 +560,22 @@ def _run_boundary_fuzzer(zap, kind, base_url, output_file, auth_headers, post_id
         os.makedirs(output_directory, exist_ok=True)
     status_counts = {}
     server_error_cases = []
+    crash_suspected_cases = []
+    stack_trace_leak_cases = []
+    health_probe_failed_cases = []
+    skipped_cases = []
     no_response_count = 0
     records = []
     with open(output_file, "w", encoding="utf-8") as output:
-        for case in cases:
+        for index, case in enumerate(cases):
             started = time.monotonic()
-            response = _send_zap_request(
-                zap,
+            status, reason, response_body, transport_error, body_truncated = _send_fuzz_request(
                 base_url,
                 case["method"],
                 case["path"],
                 case["body"],
                 auth_headers,
             )
-            status, reason = _response_status(response.get("responseHeader", ""))
             status_key = str(status) if status is not None else "no_response"
             status_counts[status_key] = status_counts.get(status_key, 0) + 1
             is_server_error = status is not None and 500 <= status < 600
@@ -481,6 +583,26 @@ def _run_boundary_fuzzer(zap, kind, base_url, output_file, auth_headers, post_id
                 server_error_cases.append(case["name"])
             if status is None:
                 no_response_count += 1
+            stack_trace_matches = _stack_trace_signatures(response_body)
+            if stack_trace_matches:
+                stack_trace_leak_cases.append(case["name"])
+
+            probe_statuses, probe_transport_errors = _probe_authenticated_target(
+                base_url, auth_headers
+            )
+            target_healthy_after = bool(probe_statuses) and probe_statuses[-1] == 200
+            probe_interruption = any(
+                probe_status is None or 500 <= probe_status < 600
+                for probe_status in probe_statuses
+            )
+            crash_suspected = (
+                status is None or is_server_error or probe_interruption
+            )
+            if crash_suspected:
+                crash_suspected_cases.append(case["name"])
+            if not target_healthy_after:
+                health_probe_failed_cases.append(case["name"])
+
             record = {
                 "case": case["name"],
                 "mutation": case["mutation"],
@@ -488,23 +610,45 @@ def _run_boundary_fuzzer(zap, kind, base_url, output_file, auth_headers, post_id
                 "path": case["path"],
                 "response_code": status,
                 "response_status": reason,
+                "transport_error": transport_error,
                 "server_error": is_server_error,
+                "crash_suspected": crash_suspected,
+                "target_probe_statuses": probe_statuses,
+                "target_probe_transport_errors": probe_transport_errors,
+                "target_healthy_after": target_healthy_after,
+                "stack_trace_detected": bool(stack_trace_matches),
+                "stack_trace_signatures": stack_trace_matches,
+                "response_body_truncated": body_truncated,
                 "duration_ms": round((time.monotonic() - started) * 1000),
             }
             records.append(record)
             output.write(json.dumps(record) + "\n")
             output.flush()
+            if not target_healthy_after:
+                skipped_cases = [
+                    pending_case["name"] for pending_case in cases[index + 1 :]
+                ]
+                break
 
     summary_file = os.path.splitext(output_file)[0] + "-summary.json"
     summary = {
         "application": kind,
         "target": base_url,
         "authentication_preflight_status": auth_status,
-        "complete": True,
-        "total_cases": len(records),
+        "complete": not skipped_cases,
+        "total_cases": len(cases),
+        "executed_cases": len(records),
+        "planned_cases": len(cases),
+        "skipped_cases": skipped_cases,
         "status_counts": status_counts,
         "server_error_count": len(server_error_cases),
         "server_error_cases": server_error_cases,
+        "crash_suspected_count": len(crash_suspected_cases),
+        "crash_suspected_cases": crash_suspected_cases,
+        "stack_trace_leak_count": len(stack_trace_leak_cases),
+        "stack_trace_leak_cases": stack_trace_leak_cases,
+        "health_probe_failed_count": len(health_probe_failed_cases),
+        "health_probe_failed_cases": health_probe_failed_cases,
         "no_response_count": no_response_count,
         "results_file": os.path.basename(output_file),
     }
@@ -512,10 +656,26 @@ def _run_boundary_fuzzer(zap, kind, base_url, output_file, auth_headers, post_id
         json.dump(summary, output, indent=2)
         output.write("\n")
     print(
-        "Completed {} authenticated boundary-fuzz cases; {} HTTP 5xx responses. Results: {}".format(
-            len(records), len(server_error_cases), output_file
+        "Completed {} of {} authenticated crash/leak fuzz cases; {} crash signals, "
+        "{} stack-trace leaks. Results: {}".format(
+            len(records),
+            len(cases),
+            len(crash_suspected_cases),
+            len(stack_trace_leak_cases),
+            output_file,
         )
     )
+    if (
+        crash_suspected_cases
+        or stack_trace_leak_cases
+        or health_probe_failed_cases
+        or skipped_cases
+    ):
+        raise RuntimeError(
+            "Authenticated crash/leak fuzzing found a failure; see {}".format(
+                summary_file
+            )
+        )
 
 
 def _history_record(message, base_url):

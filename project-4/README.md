@@ -1,28 +1,27 @@
-# DAST TELEMETRY & FUZZING MANIFEST
+# Chloe Wildman CS763 Project 3 Assignment
 
-* **Student Name:** Chloe Wildman  
-* **Assigned Domain & Stack:** \[e.g., Domain 1: Artifact Indexer \| Python / FastAPI\]  
-* **DAST Tools Utilized:** \[e.g., OWASP ZAP v2.15.0 (API Scan Mode), ffuf v2.1.0, Custom Python JWT Fuzzer\]
+## Contribution Header
 
-## AI Contribution Header
-AI vs Human contribution to this document.
+### For README.md:
+AI Contribution Weight: 60% ("Run and start testing PA3" section with postman examples, see AI logs)
 
-AI Contribution: 0%
+Human Contribution: 40% (Deliverables section)
 
-Human Contribution: 100%
+## Deliverables
+- dast-scan-results/
+    - See dast-scan-results/README.md
+- exploit-validation-log.md
+- Final-report.md
+- Live demonstration: 
+- AI usage log requirements
+    - As with previous assignments, I've provided both JSON files and images of AI agent interactions in ./.ai_logs/project-4-release
+    - I cannot add an AI contribution header to the openapi JSON files without making the file invalid, but both `functional-openapi.json` and `secure-openapi.json` are 100% AI generated. 
 
-## 1\. Directory Contents
+## Student Notes
+Being unfamiliar with using ZAP in the container and designing openapi files, I used the AI agent to generate the necessary files. See AI logs.
 
-* `naive_zap_report.json` / `.html` — Full automated API scan against the Phase 2 container (`localhost:8001`).  
-* `secure_zap_report.json` / `.html` — Full automated API scan against the Phase 3 container (`localhost:8002`).  
-* `api_fuzzing_telemetry.log` — Raw output from parameter/endpoint fuzzing (e.g., testing negative integers, oversized payloads, invalid HTTP methods).
+The agent generated `ZAP_SCAN.md` after providing the `functional-openapi.json`, `secure-openapi.json`, and `zap-auth.py` files and confirming functionality of the scan.
 
-## 2\. Scan Execution Parameters
+AI generated code was not inherently trusted. When reviewing initial output, I noticed that it appeared authentication was not being preserved across the scan, and continued prompting the agent to correct the build to support the scan.
 
-* **OpenAPI/Swagger Definition Fed to Scanner:** `[e.g., http://localhost:8001/openapi.json]`  
-* **Authentication Context Provided to Scanner:** `[e.g., Valid Student Role JWT Bearer Token]`  
-* **Scan Policy / Intensity:** `[e.g., API Active Scan - High Threshold, SQLi & Path Traversal rules enabled]`
-
-## 3\. Student Notes
-Noted after AI initial configuration that authentication was not preserved for the full scan and had it fixed.
-Secure scan has 429 due to rate limiting -- in the interest of not modifying the code for previous assignments, I left this alone, but would likely reconfigure in the future to allow for the scan to bypass rate limits.
+The secure scan has a number of 429 error codes due to the quick requests of ZAP and the built-in rate limiting -- in the interest of not modifying the code for previous assignments, I left this alone, but would likely reconfigure in the future to allow for the scan to bypass rate limits.

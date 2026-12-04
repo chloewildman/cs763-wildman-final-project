@@ -54,20 +54,33 @@ ZAP API Scan runs the API-tuned Active Scanner, which sends attack payloads as
 part of its scan. The separate ZAP Fuzzer add-on is included in the stable ZAP
 image but is a manual request-fuzzing tool; API Scan does not automatically run
 it as a headless scan phase. To provide repeatable assignment results, the scan
-hook runs a separate, bounded 10-case API boundary fuzzer through ZAP's Core
-`sendRequest` API before the active scan. It first verifies the same functional
+hook runs a separate, bounded API crash/leak fuzzer before the active scan.
+Requests run directly from the ZAP scan container to the isolated Compose
+target so transport failures and response bodies can be inspected without
+involving the scanner's request wrapper. It first verifies the same functional
 session or secure JWT against `/api/v1/auth/me`.
 
-The fuzzer checks null and wrong-type values, values beyond documented title,
-body, and comment length limits, an invalid category, and malformed UUIDs.
-It targets only the isolated Compose scan services, uses the dynamically seeded
-post for comment cases, and records case labels, paths, response codes, elapsed
-time, and HTTP 5xx counts without saving request or response bodies or auth
-headers. Results are written to `dast-scan-results/functional-api-fuzz.jsonl`
-and `secure-api-fuzz.jsonl`, with corresponding `*-summary.json` files. The
-summary includes the authentication preflight status, total cases, status
-counts, and any 5xx cases. The JSONL output and summaries are uploaded as CI
-artifacts alongside the existing ZAP reports and traffic logs.
+The bounded corpus checks null, missing, wrong-type, nested-object, and
+array-shaped values; values beyond documented title, body, and comment length
+limits; an invalid category; and malformed UUIDs. It targets only the isolated
+Compose scan services and uses the dynamically seeded post for comment cases.
+After each mutation it probes the authenticated `/api/v1/auth/me` endpoint up
+to three times, recording status codes and transport-error types to identify
+unavailable or recovering services. HTTP 5xx responses, no response, or a
+failed/interrupted health probe are reported as suspected crash signals; these
+signals indicate a failure worth investigating, not proof of a process crash.
+
+The fuzzer also inspects a bounded portion of each response body for Java
+stack-frame, exception-chain, and Spring `trace` field signatures. It records
+only signature names and a detection flag; response bodies and authentication
+headers are never written to disk. A failure writes the JSONL records and
+summary first, then fails the hook so CI surfaces the finding. Results are
+written to `dast-scan-results/functional-api-fuzz.jsonl` and
+`secure-api-fuzz.jsonl`, with corresponding `*-summary.json` files. Summaries
+include planned/executed/skipped case counts, status counts, suspected crash
+cases, stack-trace leak cases, and health-probe failures. The JSONL output and
+summaries are uploaded as CI artifacts alongside the existing ZAP reports and
+traffic logs.
 
 ## Authentication
 

@@ -218,7 +218,7 @@ td {
 	</h2>
 
 	<h3>
-		Generated on Thu, 3 Dec 2026 15:07:24
+		Generated on Fri, 4 Dec 2026 12:47:10
 	</h3>
 
 	<h3>
@@ -362,7 +362,7 @@ td {
 					<div>Percentage of endpoints with method DELETE</div>
 				</td>
 				<td align="center">
-					<div>4 %</div>
+					<div>5 %</div>
 				</td>
 				</tr>
 			
@@ -380,7 +380,7 @@ td {
 					<div>Percentage of endpoints with method GET</div>
 				</td>
 				<td align="center">
-					<div>59 %</div>
+					<div>63 %</div>
 				</td>
 				</tr>
 			
@@ -398,7 +398,7 @@ td {
 					<div>Percentage of endpoints with method PATCH</div>
 				</td>
 				<td align="center">
-					<div>4 %</div>
+					<div>5 %</div>
 				</td>
 				</tr>
 			
@@ -416,7 +416,7 @@ td {
 					<div>Percentage of endpoints with method POST</div>
 				</td>
 				<td align="center">
-					<div>25 %</div>
+					<div>20 %</div>
 				</td>
 				</tr>
 			
@@ -434,7 +434,7 @@ td {
 					<div>Percentage of endpoints with method PUT</div>
 				</td>
 				<td align="center">
-					<div>4 %</div>
+					<div>5 %</div>
 				</td>
 				</tr>
 			
@@ -452,7 +452,25 @@ td {
 					<div>Count of total endpoints</div>
 				</td>
 				<td align="center">
-					<div>82   </div>
+					<div>73   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://functional-codebase-zap:8080</div>
+				</td>
+				<td>
+					<div>Percentage of slow responses</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
 				</td>
 				</tr>
 			
@@ -496,7 +514,7 @@ td {
 				<td align="center" class="risk-1">Low</td>
 				
 				
-				<td align="center">5</td>
+				<td align="center">4</td>
 				
 			</tr>
 			<tr>
@@ -504,7 +522,7 @@ td {
 				<td align="center" class="risk-0">Informational</td>
 				
 				
-				<td align="center">82</td>
+				<td align="center">72</td>
 				
 			</tr>
 			<tr>
@@ -519,8 +537,8 @@ td {
 				<td><a href="#10049">Non-Storable Content</a></td>
 				<td align="center" class="risk-0">Informational</td>
 				
+				<td align="center">Systemic</td>
 				
-				<td align="center">5</td>
 				
 			</tr>
 			<tr>
@@ -579,7 +597,7 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent2">Attack</td>
-						<td width="80%">John Doe&quot; OR &quot;1&quot;=&quot;1&quot; -- </td>
+						<td width="80%">John Doe AND 1=1 -- </td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -590,16 +608,16 @@ td {
 						<td width="20%"
 							class="indent2">Other Info</td>
 						<td width="80%">
-							<div>The page results were successfully manipulated using the boolean conditions [John Doe&quot; AND &quot;1&quot;=&quot;1&quot; -- ] and [John Doe&quot; OR &quot;1&quot;=&quot;1&quot; -- ]</div>
+							<div>The page results were successfully manipulated using the boolean conditions [John Doe AND 1=1 -- ] and [John Doe AND 1=2 -- ]</div>
 							<br />
 						
 							<div>The parameter value being modified was stripped from the HTML output for the purposes of the comparison.</div>
 							<br />
 						
-							<div>Data was NOT returned for the original parameter.</div>
+							<div>Data was returned for the original parameter.</div>
 							<br />
 						
-							<div>The vulnerability was detected by successfully retrieving more data than originally returned, by manipulating the parameter.</div>
+							<div>The vulnerability was detected by successfully restricting the data originally returned, by manipulating the parameter.</div>
 							
 						</td>
 					</tr>
@@ -627,7 +645,7 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent2">Attack</td>
-						<td width="80%">zap-test-user&#39; OR &#39;1&#39;=&#39;1&#39; -- </td>
+						<td width="80%">zap-test-user AND 1=1 -- </td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -638,16 +656,16 @@ td {
 						<td width="20%"
 							class="indent2">Other Info</td>
 						<td width="80%">
-							<div>The page results were successfully manipulated using the boolean conditions [zap-test-user&#39; AND &#39;1&#39;=&#39;1&#39; -- ] and [zap-test-user&#39; OR &#39;1&#39;=&#39;1&#39; -- ]</div>
+							<div>The page results were successfully manipulated using the boolean conditions [zap-test-user AND 1=1 -- ] and [zap-test-user AND 1=2 -- ]</div>
 							<br />
 						
 							<div>The parameter value being modified was stripped from the HTML output for the purposes of the comparison.</div>
 							<br />
 						
-							<div>Data was NOT returned for the original parameter.</div>
+							<div>Data was returned for the original parameter.</div>
 							<br />
 						
-							<div>The vulnerability was detected by successfully retrieving more data than originally returned, by manipulating the parameter.</div>
+							<div>The vulnerability was detected by successfully restricting the data originally returned, by manipulating the parameter.</div>
 							
 						</td>
 					</tr>
@@ -744,12 +762,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -852,12 +870,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -885,47 +903,11 @@ td {
 						<td width="80%"></td>
 					</tr>
 				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments ()({message})</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">POST</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%">Cross-Origin-Resource-Policy</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
 				<tr>
 					<td width="20%">Instances</td>
 					
 					
-					<td width="80%">5</td>
+					<td width="80%">4</td>
 					
 				</tr>
 				<tr>
@@ -995,12 +977,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1031,12 +1013,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1067,12 +1049,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1175,12 +1157,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/6023056965211966801">http://functional-codebase-zap:8080/6023056965211966801</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/7274104548086792532">http://functional-codebase-zap:8080/7274104548086792532</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/6023056965211966801</td>
+						<td width="80%">http://functional-codebase-zap:8080/7274104548086792532</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1283,12 +1265,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/8552121928476735092">http://functional-codebase-zap:8080/api/8552121928476735092</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/7512448455572711821">http://functional-codebase-zap:8080/api/7512448455572711821</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/8552121928476735092</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/7512448455572711821</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1391,12 +1373,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/3968346679685345319">http://functional-codebase-zap:8080/api/v1/3968346679685345319</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/8416884428818207262">http://functional-codebase-zap:8080/api/v1/8416884428818207262</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/3968346679685345319</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/8416884428818207262</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1499,12 +1481,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/admin/1871833207614542279">http://functional-codebase-zap:8080/api/v1/admin/1871833207614542279</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/admin/3685286220808889780">http://functional-codebase-zap:8080/api/v1/admin/3685286220808889780</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/admin/1871833207614542279</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/admin/3685286220808889780</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1643,12 +1625,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/auth/2979042300808848951">http://functional-codebase-zap:8080/api/v1/auth/2979042300808848951</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/auth/3136021900419143894">http://functional-codebase-zap:8080/api/v1/auth/3136021900419143894</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/auth/2979042300808848951</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/auth/3136021900419143894</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1823,12 +1805,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/3097848094345047551">http://functional-codebase-zap:8080/api/v1/discussions/3097848094345047551</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/6294035352038763185">http://functional-codebase-zap:8080/api/v1/discussions/6294035352038763185</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/3097848094345047551</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/6294035352038763185</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1931,12 +1913,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/5113106537197800943">http://functional-codebase-zap:8080/api/v1/discussions/posts/5113106537197800943</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/419181913255414020">http://functional-codebase-zap:8080/api/v1/discussions/posts/419181913255414020</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/5113106537197800943</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/419181913255414020</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1967,12 +1949,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2003,12 +1985,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/1014230881158462159">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/1014230881158462159</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/7801052840971933235">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/7801052840971933235</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/1014230881158462159</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/7801052840971933235</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2039,12 +2021,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2075,12 +2057,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments?keyword=zap&amp;authorHandle=authorHandle&amp;from=from&amp;to=to&amp;format=json">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments?keyword=zap&amp;authorHandle=authorHandle&amp;from=from&amp;to=to&amp;format=json</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments?keyword=zap&amp;authorHandle=authorHandle&amp;from=from&amp;to=to&amp;format=json">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments?keyword=zap&amp;authorHandle=authorHandle&amp;from=from&amp;to=to&amp;format=json</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments (authorHandle,format,from,keyword,to)</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments (authorHandle,format,from,keyword,to)</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2111,12 +2093,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2147,12 +2129,48 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/6027060844164981869">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/6027060844164981869</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/6027060844164981869</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">400</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2183,12 +2201,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2219,156 +2237,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/7019670965792547073">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/7019670965792547073</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/9090834225464710730">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/9090834225464710730</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/7019670965792547073</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">GET</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">403</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/8085998896302549754">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/8085998896302549754</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/8085998896302549754</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">GET</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">400</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid">http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">GET</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">400</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/">http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">GET</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">403</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/8252326846957207199">http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/8252326846957207199</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/8252326846957207199</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/9090834225464710730</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2471,12 +2345,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/5441134117961785385">http://functional-codebase-zap:8080/api/v1/discussions/scopes/5441134117961785385</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/8900129902134467565">http://functional-codebase-zap:8080/api/v1/discussions/scopes/8900129902134467565</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/5441134117961785385</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/8900129902134467565</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2579,12 +2453,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/3917328650040317106">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/3917328650040317106</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/6420467212712983189">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/6420467212712983189</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/3917328650040317106</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/6420467212712983189</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2615,12 +2489,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2651,12 +2525,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449/">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449/</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3/">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449/</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3/</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2687,12 +2561,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449/6082665241170518869">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449/6082665241170518869</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3/8038522987174845603">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3/8038522987174845603</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449/6082665241170518869</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3/8038522987174845603</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2723,12 +2597,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449/timeline?keyword=zap&amp;category=ACADEMIC_ANNOUNCEMENT&amp;from=from&amp;to=to">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449/timeline?keyword=zap&amp;category=ACADEMIC_ANNOUNCEMENT&amp;from=from&amp;to=to</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3/timeline?keyword=zap&amp;category=ACADEMIC_ANNOUNCEMENT&amp;from=from&amp;to=to">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3/timeline?keyword=zap&amp;category=ACADEMIC_ANNOUNCEMENT&amp;from=from&amp;to=to</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449/timeline (category,from,keyword,to)</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3/timeline (category,from,keyword,to)</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2759,12 +2633,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449/timeline/">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449/timeline/</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3/timeline/">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3/timeline/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-449ddc3dbef54449/timeline/</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/scopes/projects/zap-2e46b30155ec4cd3/timeline/</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2795,12 +2669,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/moderation">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/moderation</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/moderation">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/moderation</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/moderation ()({status})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/moderation ()({status})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2831,12 +2705,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/moderation/">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/moderation/</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/moderation/">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/moderation/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/moderation/ ()({status})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/moderation/ ()({status})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2867,12 +2741,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/moderation">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/moderation</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/moderation">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/moderation</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/moderation ()({status})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/moderation ()({status})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -2903,12 +2777,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/moderation/">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/moderation/</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/moderation/">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/moderation/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/moderation/ ()({status})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/moderation/ ()({status})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -3155,42 +3029,6 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts">http://functional-codebase-zap:8080/api/v1/discussions/posts</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts ()({title,body,category})</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">POST</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">400</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
 						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/">http://functional-codebase-zap:8080/api/v1/discussions/posts/</a></td>
 					</tr>
 					<tr>
@@ -3227,48 +3065,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/">http://functional-codebase-zap:8080/api/v1/discussions/posts/</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/ ()({title,body,category})</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">POST</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">403</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments ()({message,parentCommentId})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments ()({message,parentCommentId})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -3299,192 +3101,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments ()({message})</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">POST</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">400</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments ()({message})</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">POST</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">404</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/ ()({message,parentCommentId})</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">POST</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">403</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/ ()({message})</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">POST</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">403</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments">http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments ()({message})</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">POST</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">400</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments/">http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments/</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments/ ()({message})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/ ()({message,parentCommentId})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -3767,12 +3389,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca ()({title,body,category,tags:[],projectId,courseId,labId})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18 ()({title,body,category,tags:[],projectId,courseId,labId})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -3803,12 +3425,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca ()({title,body,category,tags:[],projectId,courseId,labId})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18 ()({title,body,category,tags:[],projectId,courseId,labId})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -3839,12 +3461,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/ ()({title,body,category,tags:[],projectId,courseId,labId})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/ ()({title,body,category,tags:[],projectId,courseId,labId})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -3875,12 +3497,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c ()({message})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d ()({message})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -3911,12 +3533,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments/5cd282cd-54eb-471c-8eab-bfa1580eb32c/ ()({message})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments/d4c14e35-5212-49f8-9d52-058c5fea021d/ ()({message})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -3948,7 +3570,7 @@ td {
 					<td width="20%">Instances</td>
 					
 					
-					<td width="80%">82</td>
+					<td width="80%">72</td>
 					
 				</tr>
 				<tr>
@@ -4097,6 +3719,78 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">DELETE</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">DELETE </td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/auth/csrf">http://functional-codebase-zap:8080/api/v1/auth/csrf</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Node Name</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/auth/csrf</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Method</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parameter</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Attack</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidence</td>
+						<td width="80%">no-store</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Other Info</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
 						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/auth/me">http://functional-codebase-zap:8080/api/v1/auth/me</a></td>
 					</tr>
 					<tr>
@@ -4133,12 +3827,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts">http://functional-codebase-zap:8080/api/v1/discussions/posts</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/auth/register">http://functional-codebase-zap:8080/api/v1/auth/register</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts ()({title,body,category})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/auth/register ()({username,password})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -4169,84 +3863,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments</a></td>
+						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments ()({message,parentCommentId})</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">POST</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">no-store</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/fe73c655-acad-48a8-b065-c9792f9ab2ca/comments ()({message})</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Method</td>
-						<td width="80%">POST</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Parameter</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Attack</td>
-						<td width="80%"></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Evidence</td>
-						<td width="80%">no-store</td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Other Info</td>
-						<td width="80%"></td>
-					</tr>
-				
-					<tr>
-						<td width="20%"
-							class="indent1">URL</td>
-						<td width="80%"><a href="http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments">http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments</a></td>
-					</tr>
-					<tr>
-						<td width="20%"
-							class="indent2">Node Name</td>
-						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/not-a-uuid/comments ()({message})</td>
+						<td width="80%">http://functional-codebase-zap:8080/api/v1/discussions/posts/47c463c0-001e-4fd3-8176-ad22c92c8c18/comments ()({message,parentCommentId})</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -4277,8 +3899,8 @@ td {
 				<tr>
 					<td width="20%">Instances</td>
 					
+					<td width="80%">Systemic</td>
 					
-					<td width="80%">5</td>
 					
 				</tr>
 				<tr>

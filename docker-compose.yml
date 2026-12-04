@@ -95,6 +95,7 @@ services:
         cp /zap/wrk/project-4/functional-openapi.json /tmp/functional-openapi.json &&
         exec zap-api-scan.py -t /tmp/functional-openapi.json -f openapi
         --hook=/zap/wrk/project-4/zap-auth.py
+        -z "-config scanner.attackStrength=HIGH"
         -J /zap/wrk/project-4/dast-scan-results/functional-zap-report.json
         -r /zap/wrk/project-4/dast-scan-results/functional-zap-report.html -I -T 5
 
@@ -119,6 +120,7 @@ services:
         cp /zap/wrk/project-4/secure-openapi.json /tmp/secure-openapi.json &&
         exec zap-api-scan.py -t /tmp/secure-openapi.json -f openapi
         --hook=/zap/wrk/project-4/zap-auth.py
+        -z "-config scanner.attackStrength=HIGH"
         -J /zap/wrk/project-4/dast-scan-results/secure-zap-report.json
         -r /zap/wrk/project-4/dast-scan-results/secure-zap-report.html -I -T 5
 
