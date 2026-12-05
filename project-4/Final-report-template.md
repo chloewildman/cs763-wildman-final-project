@@ -25,27 +25,36 @@ Complete the comparative telemetry matrix below using your Phase 2 (Naive) vs. P
 
 | Metric / Testing Layer | Phase 2 (Naive Build) | Phase 3 (Secure Build) | Delta (% Reduction) |
 | :---- | :---- | :---- | :---- |
-| **Total Lines of Code (LOC)** |  |  |  |
-| **SAST True Positives (Semgrep CWEs)** |  |  |  |
-| **Code Quality / Maintainability (SonarQube Smells)** |  |  |  |
-| **DAST Automated Alerts (OWASP ZAP High/Med)** |  |  |  |
-| **API Fuzzer Unhandled Crashes (`500` Errors)** |  |  |  |
-| **Manually Verified Exploitable Flaws (PoCs)** |  |  |  |
+| **Total Lines of Code (LOC)** | 1.4k | 2.2k | N/A |
+| **SAST True Positives (Semgrep CWEs)** | 0 | 0 | 0% |
+| **Code Quality / Maintainability (SonarQube Smells)** | 1 | 0 | 100% |
+| **DAST Automated Alerts (OWASP ZAP High/Med)** | 2 | 1 | 50% |
+| **API Fuzzer Unhandled Crashes (`500` Errors)** | 0 | 0 | 0% |
+| **Manually Verified Exploitable Flaws (PoCs)** | 9 | 0 | 100% |
+
+Regarding the SonarQube entry -- technically, the secure codebase had 3 issues. These were flase positives. One was the use of 'PASSWORD', which was just a variable name for the password regex, and the other two are suggestions to simplify the regex, but I chose that regex to intentionally align with industry standard.
+
+I used the LOC count from SonarQube.
 
 ### 2.2 Automated DAST Scan Triage (OWASP ZAP & Fuzzer Breakdown)
+
+> NEED TO COME BACK TO THIS
 
 Summarize the raw findings exported into your `dast-scan-results/` directory by separating real runtime threats from scanner noise:
 
 | DAST Alert Severity / Category | Phase 2 Count | Phase 3 Count | True Positives Confirmed | False Positives Filtered |
 | :---- | :---- | :---- | :---- | :---- |
-| **High Risk** *(e.g., SQLi, Path Traversal)* |  |  |  |  |
-| **Medium Risk** *(e.g., Missing Security Headers)* |  |  |  |  |
-| **Low / Informational** |  |  |  |  |
-| **Fuzzer Boundary Crashes (`500` Errors)** |  |  |  |  |
+| **High Risk** *(e.g., SQLi, Path Traversal)* | 1 (instances=2) | 0 | 0 | 1 |
+| **Medium Risk** *(e.g., Missing Security Headers)* | 0 | 0 | 0 | 0 |
+| **Low / Informational** | 5 (1 low - instances=2; 4 informational - instances=74, 1 systemic) | 3 (1 low - systemic; 2 informational - instances=94, 1 systemic) | 1 (low, CORS) | 0 |
+| **Fuzzer Boundary Crashes (`500` Errors)** | 0 | 0 | 0 | 0 |
 
 * **Confirmed True Positives:** Identify the exact runtime vulnerabilities OWASP ZAP and/or your API fuzzer successfully caught in the Phase 2 container and confirm if they dropped to zero in Phase 3\.  
-* **Filtered False Positives:** Explain which automated warnings were irrelevant to a headless REST API (e.g., ZAP flagging *"Absence of Anti-CSRF Tokens"* on stateless endpoints protected by Bearer JWTs).  
+
+* **Filtered False Positives:** Explain which automated warnings were irrelevant to a headless REST API (e.g., ZAP flagging *"Absence of Anti-CSRF Tokens"* on stateless endpoints protected by Bearer JWTs).
+
 * **Fuzzer Exceptions:** Detail any mutated inputs (negative numbers, oversized payloads, invalid types) that caused unhandled server crashes or leaked stack traces.
+    * The fuzzer did not detect any server crashes or leaked stack traces.
 
 ---
 
@@ -61,7 +70,9 @@ Summarize your manual Proof-of-Concept (PoC) exploits from `exploit-validation-l
 ### 3.2 Static vs. Dynamic Detection & Why the AI Agent Failed
 
 * **SAST vs. DAST Blind Spots:** Compare what static scanners (Semgrep/SonarQube) caught early versus which vulnerabilities were *only* exposed during live container fuzzing and manual penetration testing.  
-* **AI Root-Cause Analysis:** Analyze *why* your AI agent generated the top 3 vulnerabilities in your codebase when prompted functionally (e.g., prioritizing rapid execution over access checks, defaulting to dynamic string concatenation, or misunderstanding multi-state business rules).
+    * The only vulnerability that was exposed early through Semgrep and SonarQube was the Sensitive Cookie without HttpOnly. All other CWEs were manually identified.
+
+* **AI Root-Cause Analysis:** Analyze *why* your AI agent generated the top 3 vulnerabilities in your codebase when prompted functionally (e.g., prioritizing rapid execution over access checks, defaulting to dynamic string concatenation, or misunderstanding multi-state business rules). 
 
 ---
 

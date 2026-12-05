@@ -3,16 +3,18 @@
 ## Contribution Header
 
 ### For README.md:
-AI Contribution Weight: 60% ("Run and start testing PA3" section with postman examples, see AI logs)
+AI Contribution Weight: 0% 
 
-Human Contribution: 40% (Deliverables section)
+Human Contribution: 100% 
 
 ## Deliverables
 - dast-scan-results/
     - See dast-scan-results/README.md
 - exploit-validation-log.md
+    - Contains exploit walkthroughs of all identified CWEs from previous assignments in addition to testing of the DAST SQL injection finding and attempted JWT tampering.
 - Final-report.md
-- Live demonstration: 
+- Live demonstration: https://youtu.be/8NefoIARx_o
+    - My video is 21:30 rather than 10 minutes. This is only because I confirmed more CWEs in my project than required. I had 9 to demonstrate, plus a demonstration of why I believe the SQL injection DAST finding may be a false positive. However, <b>I did provide timestamps in the video description</b> so that you can freely skip any portions as needed, if you would prefer to just review a few CWE demos. I felt it was better to exceed the time and meet the requirements fully, while giving you this option to skip as needed.
 - AI usage log requirements
     - As with previous assignments, I've provided both JSON files and images of AI agent interactions in ./.ai_logs/project-4-release
     - I cannot add an AI contribution header to the openapi JSON files without making the file invalid, but both `functional-openapi.json` and `secure-openapi.json` are 100% AI generated. 

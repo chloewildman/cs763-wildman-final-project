@@ -1,0 +1,587 @@
+{
+  "responderUsername": "GitHub Copilot",
+  "initialLocation": "panel",
+  "requests": [
+    {
+      "requestId": "bd32190c-0bff-4356-adc0-2a3cdc2b0bc6",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 116
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 117
+            },
+            "text": "Is there any way to demonstrate through postman requests that the CSRF token in functional-codebase is not HttpOnly?",
+            "kind": "text"
+          }
+        ],
+        "text": "Is there any way to demonstrate through postman requests that the CSRF token in functional-codebase is not HttpOnly?"
+      },
+      "variableData": {
+        "variables": [
+          {
+            "kind": "file",
+            "id": "file:///c%3A/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md",
+            "name": "file:ZAP_SCAN.md",
+            "value": {
+              "$mid": 1,
+              "fsPath": "c:\\Users\\wildm\\Documents\\Projects\\cs763-wildman-final-project\\cs763-wildman-final-project\\project-4\\ZAP_SCAN.md",
+              "_sep": 1,
+              "external": "file:///c%3A/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md",
+              "path": "/c:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md",
+              "scheme": "file"
+            }
+          }
+        ]
+      },
+      "response": [
+        {
+          "kind": "autoModeResolution",
+          "resolved": {
+            "id": "gpt-6.1-terra",
+            "name": "GPT-6.1 Terra",
+            "reason": "Copilot Fusion selected GPT-6.1 Terra since the task has medium complexity."
+          },
+          "fusion": true
+        },
+        {
+          "kind": "thinking",
+          "id": "c5abc028-5d77-4ba9-b0cd-8f87f0296ef0",
+          "value": "**Reviewing code for security**\n\nI need to inspect the tagged and functional code that’s relevant to the user’s request. They’re asking for an explanation rather than implementation, so I won't focus on hunting for specific vulnerabilities. Instead, I should consider a broader perspective while keeping security in mind. It might help to have a parallel view and to apply glob patterns to support the analysis.",
+          "reasoningTimingSource": "provider",
+          "reasoningStartedAt": 1796468883598,
+          "reasoningDurationMs": 779,
+          "generatedTitle": "Reviewing code for security"
+        },
+        {
+          "value": "I’ll check how the application issues its CSRF cookie and identify a Postman request that exposes its attributes.",
+          "isTrusted": false,
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "supportAlertSyntax": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_3fb18db9b0db497f8386dc144d66067c",
+          "toolId": "view",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Read [](file:///c%3A/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///c%3A/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "read",
+            "resources": [
+              {
+                "uri": {
+                  "$mid": 1,
+                  "path": "/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md",
+                  "scheme": "file"
+                }
+              }
+            ]
+          },
+          "resultDetails": {
+            "input": "{\n  \"path\": \"C:\\\\Users\\\\wildm\\\\Documents\\\\Projects\\\\cs763-wildman-final-project\\\\cs763-wildman-final-project\\\\project-4\\\\ZAP_SCAN.md\"\n}",
+            "inputLanguage": "json",
+            "output": [
+              {
+                "type": "embed",
+                "value": "\ndiff --git a/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md b/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md\nindex 0000000..0000000 100644\n--- a/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md\n+++ b/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md\n@@ -1,123 +1,123 @@\n # OWASP ZAP API scans\n \n ## AI Contribution Header\n AI Contribution: 100%\n \n Human Contribution: 0%\n \n ## Summary\n The API definitions are `functional-openapi.json` and `secure-openapi.json`.\n The Compose profile starts isolated scan targets; it does not scan or modify the\n normal application data volumes. The normal host ports are `8001` for the\n functional API and `8002` for the secure API.\n \n ## Run both scans locally (PowerShell)\n \n The secure application requires a Base64-encoded AES-256 field key. The\n functional scan target requires a bootstrap administrator. Use temporary local\n values rather than committing them:\n \n ```powershell\n $bytes = New-Object byte[] 32\n [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)\n $env:FIELD_ENCRYPTION_KEY = [Convert]::ToBase64String($bytes)\n $env:FUNCTIONAL_BOOTSTRAP_ADMIN_USERNAME = \"zapscanadmin\"\n $env:FUNCTIONAL_BOOTSTRAP_ADMIN_PASSWORD = \"ZAPscan-1-LocalOnly!\"\n \n docker compose --profile zap up -d --build mock-token-issuer functional-codebase-zap secure-codebase-zap\n docker compose --profile zap run --rm zap-functional-scan\n docker compose --profile zap run --rm zap-secure-scan\n docker compose --profile zap down\n ```\n \n The generated reports are `functional-zap-report.html` / `.json` and\n `secure-zap-report.html` / `.json` in this directory. The scan hook\n (`zap-auth.py`) waits for each API, verifies authentication, seeds one\n disposable post and comment, and rewrites a temporary copy of the OpenAPI\n definition with their real IDs. It fails the scan early if authentication or\n CSRF validation does not work. The temporary scan databases are discarded\n when the scan containers stop.\n \n Each scan also writes `functional-zap-traffic.jsonl` or\n `secure-zap-traffic.jsonl`. Each JSON Lines record represents one HTTP message\n in ZAP's target-filtered history and includes its method, URL, response code\n (or `null` if there was no response), timestamp, and ZAP history IDs. Request\n and response headers/bodies are deliberately excluded, so cookies, JWT/CSRF\n headers, and payload bodies are not recorded. URLs and query strings are\n retained to identify the requests. This is a request/response transaction log,\n not a list of ZAP rule names; a single scan check may generate multiple\n requests. The CI artifact contains these logs along with the reports.\n \n ## Fuzzing\n \n ZAP API Scan runs the API-tuned Active Scanner, which sends attack payloads as\n part of its scan. The separate ZAP Fuzzer add-on is included in the stable ZAP\n image but is a manual request-fuzzing tool; API Scan does not automatically run\n it as a headless scan phase. To provide repeatable assignment results, the scan\n hook runs a separate, bounded API crash/leak fuzzer before the active scan.\n Requests run directly from the ZAP scan container to the isolated Compose\n target so transport failures and response bodies can be inspected without\n involving the scanner's request wrapper. It first verifies the same functional\n session or secure JWT against `/api/v1/auth/me`.\n \n The bounded corpus checks null, missing, wrong-type, nested-object, and\n array-shaped values; values beyond documented title, body, and comment length\n limits; an invalid category; and malformed UUIDs. It targets only the isolated\n Compose scan services and uses the dynamically seeded post for comment cases.\n After each mutation it probes the authenticated `/api/v1/auth/me` endpoint up\n to three times, recording status codes and transport-error types to identify\n unavailable or recovering services. HTTP 5xx responses, no response, or a\n failed/interrupted health probe are reported as suspected crash signals; these\n signals indicate a failure worth investigating, not proof of a process crash.\n \n The fuzzer also inspects a bounded portion of each response body for Java\n stack-frame, exception-chain, and Spring `trace` field signatures. It records\n only signature names and a detection flag; response bodies and authentication\n headers are never written to disk. A failure writes the JSONL records and\n summary first, then fails the hook so CI surfaces the finding. Results are\n written to `dast-scan-results/functional-api-fuzz.jsonl` and\n `secure-api-fuzz.jsonl`, with corresponding `*-summary.json` files. Summaries\n include planned/executed/skipped case counts, status counts, suspected crash\n cases, stack-trace leak cases, and health-probe failures. The JSONL output and\n summaries are uploaded as CI artifacts alongside the existing ZAP reports and\n traffic logs.\n \n ## Authentication\n \n - **Functional:** the hook logs in with the bootstrap admin credentials. It\n   first fetches `GET /api/v1/auth/csrf`, sends the returned token in\n   `X-XSRF-TOKEN` along with the `XSRF-TOKEN` cookie to log in, then fetches a\n   fresh CSRF token after login. ZAP receives the authenticated `JSESSIONID`\n   and matching CSRF cookie/header. The hook verifies login with the configured\n   credentials. Login and logout are omitted from the temporary OpenAPI input:\n   the sample login request would use dummy data, while logout would invalidate\n   the scan session. The checked-in definition still documents both endpoints.\n - **Secure:** the hook requests an administrator token from\n   `POST http://mock-token-issuer:9000/token`, then checks it against\n   `GET /api/v1/auth/me` before adding the Bearer token to ZAP requests. The\n   claims use the configured issuer (`http://localhost:9000`), audience\n   (`cs763-api`), `sub=zap-admin`, and `roles=admin`. The secure API's\n   `/api/v1/auth/login` endpoint validates a supplied JWT; it does not issue one.\n \n ## Manual ID / host URL values\n \n The Compose scans set all values automatically. If importing a definition into\n host-run ZAP instead, set `servers[0].url` to `http://localhost:8001` in the\n functional definition or `http://localhost:8002` in the secure definition.\n Replace the placeholder examples in each file's `components.parameters`:\n \n - `PostId` example: the UUID returned by `POST /api/v1/discussions/posts`.\n - `CommentId` example: the UUID returned by\n   `POST /api/v1/discussions/posts/{postId}/comments`.\n - `ScopeId` example: the `projectId`, `courseId`, or `labId` used when creating\n   the post; the example `ScopeType` is `projects`.\n \n The parameter examples are the single source for each repeated path ID in a\n manual OpenAPI import. `postId` and `commentId` must refer to existing records;\n otherwise ZAP will scan the route but the API will return `404`. Active scans\n can create, update, and delete records, so use disposable test data when\n scanning a manually started application.\n \n The `zap-api-scan` CI job runs both scans using these Compose services and\n uploads their reports as the `zap-api-scan-reports` workflow artifact.\n \n",
+                "isText": true,
+                "mimeType": "text/plain"
+              }
+            ],
+            "isError": false
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_19db4caa1c8a4ebd914d4b91f420382d",
+          "toolId": "glob",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Find files matching `**\\*`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Find files matching `**\\*`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "search",
+            "queries": [
+              "**\\*"
+            ],
+            "searchKind": "files"
+          },
+          "toolSpecificData": {
+            "kind": "search"
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_16b5bfad7b174b8794fe8fe7c8887b3b",
+          "toolId": "powershell",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Running `Get-ChildItem -Name`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "command"
+          },
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "Get-ChildItem -Name"
+            },
+            "editable": false,
+            "intention": "List repository root",
+            "language": "powershell",
+            "terminalCommandOutput": {
+              "text": ".ai_logs\r\n.github\r\n.mvn\r\n.vscode\r\narchive\r\nfunctional-codebase\r\npipeline logs\r\nproject-1\r\nproject-4\r\nsecure-codebase\r\ntarget\r\n.dockerignore\r\n.env.example\r\n.gitattributes\r\n.gitignore\r\ndocker-compose.yml\r\nDockerfile\r\nmvnw\r\nmvnw.cmd\r\npom.xml\r\nREADME.md\r\nzap.out\r\n"
+            },
+            "terminalCommandState": {
+              "exitCode": 0
+            }
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_4e0103ff4b8148e3b84493cd9a644973",
+          "toolId": "view",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Read [](file:///c%3A/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/README.md)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///c%3A/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/README.md)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "read",
+            "resources": [
+              {
+                "uri": {
+                  "$mid": 1,
+                  "path": "/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/README.md",
+                  "scheme": "file"
+                }
+              }
+            ]
+          },
+          "resultDetails": {
+            "input": "{\n  \"path\": \"C:\\\\Users\\\\wildm\\\\Documents\\\\Projects\\\\cs763-wildman-final-project\\\\cs763-wildman-final-project\\\\functional-codebase\\\\README.md\"\n}",
+            "inputLanguage": "json",
+            "output": [
+              {
+                "type": "embed",
+                "value": "\ndiff --git a/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/README.md b/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/README.md\nindex 0000000..0000000 100644\n--- a/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/README.md\n+++ b/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/README.md\n@@ -1,34 +1,34 @@\n # Chloe Wildman CS763 Project 2 Assignment\n \n ## Contribution Header\n \n ### For README.md:\n AI Contribution Weight: 0%\n \n Human Contribution: 100%\n \n ## Disclaimer\n Due to the significant workload in this assignment, I had to prioritize and tried to focus on the aspects of this assignment that apply directly to what we are learning in class. This meant I did not have time to create my own unit tests for the AI code, nor did I extensively test to confirm every feature, though I did run tests through Postman which can be reviewed in the conceptual journal, and I reviewed the code to ensure that features seemed addressed. I will note how long this assignment took start to finish below.\n Running timer: ~23 hours\n \n ## Deliverables\n - functional-codebase/: \n   - Met, see functional-codebase folder. All code assets lead with architectural header comment as requested.\n - sast-triage-report.md:\n   - Based on project instructions, provided in root folder.\n - security-analysis.md:\n   - Based on project instructions, provided in root folder.\n - /.ai_logs/\n   - Find exported JSON files from AI interactions in project-2-release subfolder. I noticed much later that it seems like this JSON logs reflect every action/process the AI is encountering, but not necessary the response I receive back, so I've included png files as well with the conversations so you have that view as well.\n   - See conceptual_journal.md in this folder.\n - AI Deliverable Metadata Block\n   - All source code has an AI contribution header block\n   - All .md files for this deliverable have an AI contribution header block\n - Authorship tags\n   - See tags -- the following tags should be ignored because they were during commits I made during PA1 prior to/while reverting after some practice commits: \n       - HUMAN-MOD--Refactor-Code-for-Traditional-OOP\n       - AI-AGENT-BUILD--Simplest-Hello-World-Example\n       - HUMAN--Revert-to-original\n - Pipeline logs\n   - Can be found in project-specific subfolders of pipeline logs/ folder\n \n",
+                "isText": true,
+                "mimeType": "text/plain"
+              }
+            ],
+            "isError": false
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_09d4ec2e597b417a8d3d956b6c9cc3de",
+          "toolId": "view",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Read [](file:///c%3A/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/security/SecurityConfiguration.java)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///c%3A/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/security/SecurityConfiguration.java)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "read",
+            "resources": [
+              {
+                "uri": {
+                  "$mid": 1,
+                  "path": "/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/security/SecurityConfiguration.java",
+                  "scheme": "file"
+                }
+              }
+            ]
+          },
+          "resultDetails": {
+            "input": "{\n  \"path\": \"C:\\\\Users\\\\wildm\\\\Documents\\\\Projects\\\\cs763-wildman-final-project\\\\cs763-wildman-final-project\\\\functional-codebase\\\\src\\\\main\\\\java\\\\edu\\\\bu\\\\met\\\\wildmancs763\\\\discussions\\\\security\\\\SecurityConfiguration.java\"\n}",
+            "inputLanguage": "json",
+            "output": [
+              {
+                "type": "embed",
+                "value": "\ndiff --git a/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/security/SecurityConfiguration.java b/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/security/SecurityConfiguration.java\nindex 0000000..0000000 100644\n--- a/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/security/SecurityConfiguration.java\n+++ b/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/security/SecurityConfiguration.java\n@@ -1,96 +1,96 @@\n /* \n Architectural Header\n \n Language stack: Java/Spring Boot\n AI contribution: 100%\n Human verification trails:\n - I did not have time to write my own unit tests, but existing tests pass.\n - Manual API testing using Postman, see conceptual journal\n */\n \n package edu.bu.met.wildmancs763.discussions.security;\n \n import jakarta.servlet.http.HttpServletResponse;\n import org.springframework.context.annotation.Bean;\n import org.springframework.context.annotation.Configuration;\n import org.springframework.http.HttpMethod;\n import org.springframework.http.MediaType;\n import org.springframework.security.authentication.AuthenticationManager;\n import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;\n import org.springframework.security.config.annotation.web.builders.HttpSecurity;\n import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;\n import org.springframework.security.config.http.SessionCreationPolicy;\n import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;\n import org.springframework.security.crypto.password.PasswordEncoder;\n import org.springframework.security.web.SecurityFilterChain;\n import org.springframework.security.web.context.HttpSessionSecurityContextRepository;\n import org.springframework.security.web.context.SecurityContextRepository;\n import org.springframework.security.web.csrf.CookieCsrfTokenRepository;\n import org.springframework.security.web.csrf.CsrfTokenRepository;\n \n @Configuration\n public class SecurityConfiguration {\n \n     @Bean\n     AuthenticationManager authenticationManager(\n             AuthenticationConfiguration authenticationConfiguration) throws Exception {\n         return authenticationConfiguration.getAuthenticationManager();\n     }\n \n     @Bean\n     PasswordEncoder passwordEncoder() {\n         return new BCryptPasswordEncoder();\n     }\n \n     @Bean\n     SecurityContextRepository securityContextRepository() {\n         return new HttpSessionSecurityContextRepository();\n     }\n \n     @Bean\n     CsrfTokenRepository csrfTokenRepository() {\n         return CookieCsrfTokenRepository.withHttpOnlyFalse();\n     }\n \n     @Bean\n     SecurityFilterChain securityFilterChain(\n             HttpSecurity http,\n             SecurityContextRepository securityContextRepository,\n             CsrfTokenRepository csrfTokenRepository) throws Exception {http\n                 .securityContext(context -> context.securityContextRepository(securityContextRepository))\n                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))\n                 .csrf(csrf -> csrf.csrfTokenRepository(csrfTokenRepository))\n                 .authorizeHttpRequests(authorize -> authorize\n                         .requestMatchers(\"/actuator/health\").permitAll()\n                         .requestMatchers(HttpMethod.GET, \"/api/v1/auth/csrf\").permitAll()\n                         .requestMatchers(\"/api/v1/auth/register\", \"/api/v1/auth/login\").permitAll()\n                         .requestMatchers(\"/api/v1/auth/me\", \"/api/v1/auth/logout\").authenticated()\n                         .requestMatchers(\"/api/v1/admin/**\").hasRole(\"ADMIN\")\n                         .requestMatchers(HttpMethod.PATCH,\n                                 \"/api/v1/discussions/posts/*/moderation\",\n                                 \"/api/v1/discussions/posts/*/comments/*/moderation\")\n                         .hasAnyRole(\"FACULTY\", \"ADMIN\")\n                         .requestMatchers(HttpMethod.GET, \"/api/v1/discussions/**\").permitAll()\n                         .requestMatchers(\"/api/v1/discussions/**\").authenticated()\n                         .anyRequest().denyAll())\n                 .formLogin(AbstractHttpConfigurer::disable)\n                 .httpBasic(AbstractHttpConfigurer::disable)\n                 .logout(AbstractHttpConfigurer::disable)\n                 .exceptionHandling(exceptions -> exceptions\n                         .authenticationEntryPoint((request, response, exception) ->\n                                 writeError(response, 401, \"Authentication required.\"))\n                         .accessDeniedHandler((request, response, exception) ->\n                                 writeError(response, 403, \"You are not allowed to perform this action.\")));\n         return http.build();\n     }\n \n     private static void writeError(\n             HttpServletResponse response,\n             int status,\n             String message) throws java.io.IOException {\n         response.setStatus(status);\n         response.setContentType(MediaType.APPLICATION_JSON_VALUE);\n         response.getWriter().write(\"{\\\"error\\\":\\\"\" + message + \"\\\"}\");\n     }\n }\n \n",
+                "isText": true,
+                "mimeType": "text/plain"
+              }
+            ],
+            "isError": false
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_deb5b0cab9ae410aa48f0063b50f3105",
+          "toolId": "view",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Read [](file:///c%3A/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/api/AuthController.java)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///c%3A/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/api/AuthController.java)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "read",
+            "resources": [
+              {
+                "uri": {
+                  "$mid": 1,
+                  "path": "/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/api/AuthController.java",
+                  "scheme": "file"
+                }
+              }
+            ]
+          },
+          "resultDetails": {
+            "input": "{\n  \"path\": \"C:\\\\Users\\\\wildm\\\\Documents\\\\Projects\\\\cs763-wildman-final-project\\\\cs763-wildman-final-project\\\\functional-codebase\\\\src\\\\main\\\\java\\\\edu\\\\bu\\\\met\\\\wildmancs763\\\\discussions\\\\api\\\\AuthController.java\"\n}",
+            "inputLanguage": "json",
+            "output": [
+              {
+                "type": "embed",
+                "value": "\ndiff --git a/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/api/AuthController.java b/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/api/AuthController.java\nindex 0000000..0000000 100644\n--- a/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/api/AuthController.java\n+++ b/C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/api/AuthController.java\n@@ -1,108 +1,108 @@\n /* \n Architectural Header\n \n Language stack: Java/Spring Boot\n AI contribution: 100%\n Human verification trails:\n - I did not have time to write my own unit tests, but existing tests pass.\n - Manual API testing using Postman, see conceptual journal\n */\n \n package edu.bu.met.wildmancs763.discussions.api;\n \n import edu.bu.met.wildmancs763.discussions.api.DiscussionDtos.CsrfResponse;\n import edu.bu.met.wildmancs763.discussions.api.DiscussionDtos.UserLoginRequest;\n import edu.bu.met.wildmancs763.discussions.api.DiscussionDtos.UserRegistrationRequest;\n import edu.bu.met.wildmancs763.discussions.api.DiscussionDtos.UserResponse;\n import edu.bu.met.wildmancs763.discussions.service.UserAccountService;\n import jakarta.servlet.http.HttpServletRequest;\n import jakarta.servlet.http.HttpServletResponse;\n import jakarta.validation.Valid;\n import org.springframework.http.HttpStatus;\n import org.springframework.security.authentication.AuthenticationManager;\n import org.springframework.security.authentication.BadCredentialsException;\n import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\n import org.springframework.security.core.Authentication;\n import org.springframework.security.core.context.SecurityContext;\n import org.springframework.security.core.context.SecurityContextHolder;\n import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;\n import org.springframework.security.web.context.SecurityContextRepository;\n import org.springframework.security.web.csrf.CsrfToken;\n import org.springframework.security.web.csrf.CsrfTokenRepository;\n import org.springframework.web.bind.annotation.GetMapping;\n import org.springframework.web.bind.annotation.PostMapping;\n import org.springframework.web.bind.annotation.RequestBody;\n import org.springframework.web.bind.annotation.RequestMapping;\n import org.springframework.web.bind.annotation.ResponseStatus;\n import org.springframework.web.bind.annotation.RestController;\n \n import java.nio.charset.StandardCharsets;\n \n @RestController\n @RequestMapping(\"/api/v1/auth\")\n public class AuthController {\n \n     private final AuthenticationManager authenticationManager;\n     private final SecurityContextRepository securityContextRepository;\n     private final CsrfTokenRepository csrfTokenRepository;\n     private final UserAccountService userAccountService;\n \n     public AuthController(\n             AuthenticationManager authenticationManager,\n             SecurityContextRepository securityContextRepository,\n             CsrfTokenRepository csrfTokenRepository,\n             UserAccountService userAccountService) {\n         this.authenticationManager = authenticationManager;\n         this.securityContextRepository = securityContextRepository;\n         this.csrfTokenRepository = csrfTokenRepository;\n         this.userAccountService = userAccountService;\n     }\n \n     @GetMapping(\"/csrf\")\n     public CsrfResponse csrf(CsrfToken csrfToken) {\n         return new CsrfResponse(csrfToken.getToken());\n     }\n \n     @PostMapping(\"/register\")\n     @ResponseStatus(HttpStatus.CREATED)\n     public UserResponse register(@Valid @RequestBody UserRegistrationRequest request) {\n         return userAccountService.register(request);\n     }\n \n     @PostMapping(\"/login\")\n     public UserResponse login(\n             @Valid @RequestBody UserLoginRequest request,\n             HttpServletRequest servletRequest,\n             HttpServletResponse servletResponse) {\n         if (request.password().getBytes(StandardCharsets.UTF_8).length > 72) {\n             throw new BadCredentialsException(\"Invalid username or password.\");\n         }\n         Authentication authentication = authenticationManager.authenticate(\n                 UsernamePasswordAuthenticationToken.unauthenticated(\n                         request.username().trim(), request.password()));\n         servletRequest.getSession(true);\n         servletRequest.changeSessionId();\n         SecurityContext context = SecurityContextHolder.createEmptyContext();\n         context.setAuthentication(authentication);\n         SecurityContextHolder.setContext(context);\n         securityContextRepository.saveContext(context, servletRequest, servletResponse);\n         csrfTokenRepository.saveToken(null, servletRequest, servletResponse);\n         return userAccountService.getUser(authentication.getName());\n     }\n \n     @GetMapping(\"/me\")\n     public UserResponse currentUser(Authentication authentication) {\n         return userAccountService.getUser(authentication.getName());\n     }\n \n     @PostMapping(\"/logout\")\n     @ResponseStatus(HttpStatus.NO_CONTENT)\n     public void logout(\n             Authentication authentication,\n             HttpServletRequest servletRequest,\n             HttpServletResponse servletResponse) {\n         new SecurityContextLogoutHandler().logout(servletRequest, servletResponse, authentication);\n         csrfTokenRepository.saveToken(null, servletRequest, servletResponse);\n     }\n }\n \n",
+                "isText": true,
+                "mimeType": "text/plain"
+              }
+            ],
+            "isError": false
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_845990b4a5ad456186a2bcc4c3bf25b0",
+          "toolId": "rg",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Search for `csrf|XSRF|8001|functional-codebase`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Search for `csrf|XSRF|8001|functional-codebase`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "search",
+            "queries": [
+              "csrf|XSRF|8001|functional-codebase"
+            ],
+            "searchKind": "text"
+          },
+          "toolSpecificData": {
+            "kind": "search"
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "value": "Yes. The application explicitly configures the CSRF cookie with `withHttpOnlyFalse()` in [SecurityConfiguration.java](C:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/functional-codebase/src/main/java/edu/bu/met/wildmancs763/discussions/security/SecurityConfiguration.java:48).\n\n**In Postman:**\n\n1. With the functional API running, delete any existing `XSRF-TOKEN` cookie for localhost in Postman’s cookie manager.\n2. Send `GET http://localhost:8001/api/v1/auth/csrf`. No login is required.\n3. In the response **Headers**, find `Set-Cookie` for `XSRF-TOKEN`. Its attributes will **not include `HttpOnly`**. Redact the token value in any screenshot.\n\nYou can also add this to the request’s **Scripts → Post-response** tab:\n\n```javascript\npm.test(\"XSRF-TOKEN cookie is not HttpOnly\", function () {\n    const cookie = pm.response.headers.all().find(\n        h => h.key.toLowerCase() === \"set-cookie\" &&\n             /^XSRF-TOKEN=/i.test(h.value)\n    );\n    pm.expect(cookie, \"XSRF-TOKEN Set-Cookie header\").to.exist;\n    const attributes = cookie.value.split(\";\").slice(1);\n    pm.expect(attributes.some(a => a.trim().toLowerCase() === \"httponly\"))\n        .to.be.false;\n});\n```\n\nThis demonstrates the cookie attribute, not a successful attack. Postman can inspect both HttpOnly and non-HttpOnly cookies; the distinction is that browser JavaScript can read a non-HttpOnly cookie.",
+          "isTrusted": false,
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "supportAlertSyntax": false
+        }
+      ],
+      "agent": {
+        "id": "agent-host-copilotcli",
+        "name": "agent-host-copilotcli",
+        "fullName": "Copilot",
+        "description": "Copilot SDK agent running in the local agent host process",
+        "extensionId": {
+          "value": "vscode.agent-host",
+          "_lower": "vscode.agent-host"
+        },
+        "extensionPublisherId": "vscode",
+        "extensionDisplayName": "Agent Host",
+        "isDefault": false,
+        "isDynamic": true,
+        "isCore": true,
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          }
+        },
+        "slashCommands": [],
+        "locations": [
+          "panel"
+        ],
+        "modes": [
+          "agent",
+          "ask"
+        ],
+        "disambiguation": []
+      },
+      "timestamp": 1796468881561,
+      "modelId": "agent-host-copilotcli:auto",
+      "responseId": "response_17390dfc-ceb9-4cda-b468-1c21fe377e2c",
+      "result": {
+        "details": "GPT-6.1 Terra • 3.5 credits"
+      },
+      "responseMarkdownInfo": [],
+      "modelState": {
+        "value": 1,
+        "completedAt": 1796468898117
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "responseTimestamp": 1796468881561,
+      "timeSpentWaiting": 0,
+      "promptTokens": 33026,
+      "completionTokens": 1083,
+      "lastCallCompletionTokens": 558,
+      "latestModelCall": {
+        "duration": 6810,
+        "outputTokens": 558
+      },
+      "copilotCredits": 3.465763,
+      "modelTotals": [
+        {
+          "model": "GPT-6.1 Terra",
+          "inputTokens": 89195,
+          "cachedTokens": 56163,
+          "outputTokens": 1083
+        }
+      ],
+      "sessionCopilotCredits": 2.8980525,
+      "sessionCopilotCreditsStatus": "complete",
+      "elapsedMs": 16556
+    },
+    {
+      "requestId": "5b013349-6f16-44a6-a5a9-6528dca5dc71",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 73
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 74
+            },
+            "text": "What would the response typically look like if HttpOnly was an attribute?",
+            "kind": "text"
+          }
+        ],
+        "text": "What would the response typically look like if HttpOnly was an attribute?"
+      },
+      "variableData": {
+        "variables": [
+          {
+            "kind": "file",
+            "id": "file:///c%3A/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md",
+            "name": "file:ZAP_SCAN.md",
+            "value": {
+              "$mid": 1,
+              "fsPath": "c:\\Users\\wildm\\Documents\\Projects\\cs763-wildman-final-project\\cs763-wildman-final-project\\project-4\\ZAP_SCAN.md",
+              "_sep": 1,
+              "external": "file:///c%3A/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md",
+              "path": "/c:/Users/wildm/Documents/Projects/cs763-wildman-final-project/cs763-wildman-final-project/project-4/ZAP_SCAN.md",
+              "scheme": "file"
+            }
+          }
+        ]
+      },
+      "response": [
+        {
+          "value": "The **response header** would include `HttpOnly` as a semicolon-separated attribute:\n\n```http\nSet-Cookie: XSRF-TOKEN=example-token; Path=/; HttpOnly\n```\n\nWithout it, the header might look like:\n\n```http\nSet-Cookie: XSRF-TOKEN=example-token; Path=/\n```\n\nOther attributes, such as `Secure` or `SameSite`, may also appear.",
+          "isTrusted": false,
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "supportAlertSyntax": false
+        }
+      ],
+      "agent": {
+        "id": "agent-host-copilotcli",
+        "name": "agent-host-copilotcli",
+        "fullName": "Copilot",
+        "description": "Copilot SDK agent running in the local agent host process",
+        "extensionId": {
+          "value": "vscode.agent-host",
+          "_lower": "vscode.agent-host"
+        },
+        "extensionPublisherId": "vscode",
+        "extensionDisplayName": "Agent Host",
+        "isDefault": false,
+        "isDynamic": true,
+        "isCore": true,
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          }
+        },
+        "slashCommands": [],
+        "locations": [
+          "panel"
+        ],
+        "modes": [
+          "agent",
+          "ask"
+        ],
+        "disambiguation": []
+      },
+      "timestamp": 1796469006933,
+      "modelId": "agent-host-copilotcli:auto",
+      "responseId": "response_e8987fcf-0dfa-4fb9-8404-2596520a427c",
+      "result": {
+        "details": "GPT-6.1 Terra • 0.2 credits"
+      },
+      "responseMarkdownInfo": [
+        {
+          "suggestionId": "sgt-f0c1e8d7-1dce-4f7e-98df-978c8d56601a"
+        },
+        {
+          "suggestionId": "sgt-4621b5fb-c94f-46ed-b047-3d699005b746"
+        }
+      ],
+      "modelState": {
+        "value": 1,
+        "completedAt": 1796469008779
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "responseTimestamp": 1796469006933,
+      "timeSpentWaiting": 0,
+      "promptTokens": 33679,
+      "completionTokens": 93,
+      "lastCallCompletionTokens": 93,
+      "latestModelCall": {
+        "duration": 1734,
+        "outputTokens": 93
+      },
+      "copilotCredits": 0.205478,
+      "modelTotals": [
+        {
+          "model": "GPT-6.1 Terra",
+          "inputTokens": 33679,
+          "cachedTokens": 33023,
+          "outputTokens": 93
+        }
+      ],
+      "sessionCopilotCredits": 3.465763,
+      "sessionCopilotCreditsStatus": "complete",
+      "elapsedMs": 1846
+    }
+  ]
+}
