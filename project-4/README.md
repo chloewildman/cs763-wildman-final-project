@@ -3,9 +3,9 @@
 ## Contribution Header
 
 ### For README.md:
-AI Contribution Weight: 0% 
+AI contribution to writing this document: 0% 
 
-Human Contribution: 100% 
+Human contribution to writing this document: 100% 
 
 ## Deliverables
 - dast-scan-results/

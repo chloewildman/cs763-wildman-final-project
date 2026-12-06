@@ -8,6 +8,12 @@
 
 **AI Agent:** VSCode Github Copilot - OpenAI - GPT-6 Luna - Autopilot
 
+## AI Contribution Header
+
+AI contribution to writing this document: 0%
+
+Human contribution to writing this document: 100%
+
 ---
 
 ## 1\. Executive Summary & AI Telemetry Disclosure

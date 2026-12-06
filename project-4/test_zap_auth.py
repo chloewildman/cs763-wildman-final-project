@@ -1,3 +1,9 @@
+# Architectural Header
+# AI contribution: 100%
+# Human verification trails:
+#   - Thorough review of ZAP output to confirm correct handling of authentication and seed data, see AI logs
+
+
 import importlib.util
 import io
 import json
